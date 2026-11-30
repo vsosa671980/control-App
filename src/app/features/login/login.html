@@ -1,0 +1,80 @@
+<app-header />
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <aside class="login-intro">
+      <a class="brand" routerLink="/" aria-label="AppControl, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path
+              d="M16 3.5 27 8v7.2c0 6.4-4.5 11.1-11 13.3C9.5 26.3 5 21.6 5 15.2V8l11-4.5Z"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path d="m11 17 3.2 3.2L21.5 13" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </span>
+        <span>AppControl</span>
+      </a>
+
+      <div class="intro-copy">
+        <p class="eyebrow">TU EQUIPO, EN JUEGO</p>
+        <h2>Todo listo para el próximo partido.</h2>
+        <p>Organiza entrenamientos, jugadores y partidos desde un solo lugar.</p>
+      </div>
+
+      <div class="pitch" aria-hidden="true">
+        <span class="pitch-line pitch-line--middle"></span>
+        <span class="pitch-circle"></span>
+      </div>
+    </aside>
+
+    <div class="login-panel">
+      <div class="mobile-brand" aria-hidden="true">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path
+              d="M16 3.5 27 8v7.2c0 6.4-4.5 11.1-11 13.3C9.5 26.3 5 21.6 5 15.2V8l11-4.5Z"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path d="m11 17 3.2 3.2L21.5 13" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </span>
+        <span>AppControl</span>
+      </div>
+
+      <div class="login-content">
+        <p class="eyebrow">BIENVENIDO DE NUEVO</p>
+        <h1 id="login-title">Inicia sesión</h1>
+        <p class="login-description">Accede a la gestión de tu equipo.</p>
+
+        <form class="login-form">
+          <label for="email">Correo electrónico</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="nombre@equipo.com"
+            required
+          />
+
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Introduce tu contraseña"
+            required
+          />
+
+          <button type="button">Iniciar sesión</button>
+        </form>
+
+        <p class="login-help">¿Necesitas una cuenta? Contacta con el administrador de tu equipo.</p>
+      </div>
+      <p class="login-footer">AppControl · Gestión de equipos</p>
+    </div>
+  </section>
+</main>

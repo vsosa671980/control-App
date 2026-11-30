@@ -3,6 +3,10 @@ import { Shell } from './core/layout/shell/shell';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    loadComponent: () => import('./features/login/login').then((m) => m.Login),
+  },
+  {
     path: '',
     component: Shell,
     children: [
@@ -43,9 +47,9 @@ export const routes: Routes = [
               {
                 path: 'nuevo',
                 loadComponent: () =>
-                  import(
-                    './features/teams/ui/pages/team-create-page/team-create-page'
-                  ).then((m) => m.TeamCreatePage),
+                  import('./features/teams/ui/pages/team-create-page/team-create-page').then(
+                    (m) => m.TeamCreatePage,
+                  ),
               },
             ],
           },
@@ -55,9 +59,9 @@ export const routes: Routes = [
               {
                 path: 'nuevo',
                 loadComponent: () =>
-                  import(
-                    './features/players/ui/pages/player-create-page/player-create-page'
-                  ).then((m) => m.PlayerCreatePage),
+                  import('./features/players/ui/pages/player-create-page/player-create-page').then(
+                    (m) => m.PlayerCreatePage,
+                  ),
               },
             ],
           },

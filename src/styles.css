@@ -15,18 +15,29 @@
   --radius: 12px;
   --tap-target: 48px;
   --nav-height: 64px;
+  --team-header-height: 72px;
+  --team-header-logo-size: 80px;
+  --team-header-logo-overlap: 40px;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
   -webkit-tap-highlight-color: transparent;
 }
-
 
 .button {
   display: inline-flex;
@@ -37,7 +48,7 @@ body {
   border: 0;
   border-radius: var(--radius);
   /* background: var(--color-primary); */
-  border-color:var(--color-primary);
+  border-color: var(--color-primary);
   border-style: solid;
   background: transparent;
   border-width: 2px;

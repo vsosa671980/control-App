@@ -1,6 +1,6 @@
-
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Header } from '../header/header';
 import {
   CalendarDays,
   ChartNoAxesCombined,
@@ -12,7 +12,7 @@ import {
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideAngularModule],
+  imports: [Header, RouterOutlet, RouterLink, RouterLinkActive, LucideAngularModule],
   templateUrl: './shell.html',
   styleUrls: ['./shell.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,55 @@
+<h1>Dar de alta jugador</h1>
+
+<form class="player-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <label class="form-field">
+    <span>Nombre</span>
+    <input type="text" formControlName="name" autocomplete="given-name" maxlength="50" required />
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <span class="field-error" role="alert">Escribe el nombre del jugador.</span>
+    }
+  </label>
+
+  <label class="form-field">
+    <span>Apellidos</span>
+    <input
+      type="text"
+      formControlName="surname"
+      autocomplete="family-name"
+      maxlength="80"
+      required
+    />
+    @if (form.controls.surname.touched && form.controls.surname.invalid) {
+      <span class="field-error" role="alert">Escribe los apellidos del jugador.</span>
+    }
+  </label>
+
+  <label class="form-field">
+    <span>Posición</span>
+    <select formControlName="positionId" required (change)="onPositionChange()">
+      <option [ngValue]="null" disabled>Selecciona una posición</option>
+      @for (position of positions; track position.id) {
+        <option [ngValue]="position.id">{{ position.name }}</option>
+      }
+    </select>
+    @if (form.controls.positionId.touched && form.controls.positionId.invalid) {
+      <span class="field-error" role="alert">Selecciona una posición.</span>
+    }
+  </label>
+
+  @if (!isStaffPosition()) {
+    <label class="form-field">
+      <span>Dorsal <span class="optional">(opcional)</span></span>
+      <input type="number" formControlName="dorsal" min="0" step="1" inputmode="numeric" />
+      @if (form.controls.dorsal.touched && form.controls.dorsal.invalid) {
+        <span class="field-error" role="alert">
+          El dorsal debe ser un número entero igual o mayor que 0.
+        </span>
+      }
+    </label>
+  }
+
+  <div class="form-actions">
+    <a class="button secondary-button" routerLink="/jugadores">Cancelar</a>
+    <button class="button" type="submit">Guardar jugador</button>
+  </div>
+</form>

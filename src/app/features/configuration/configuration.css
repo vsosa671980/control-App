@@ -1,0 +1,8 @@
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.button-container .button {
+  flex: 1;
+}

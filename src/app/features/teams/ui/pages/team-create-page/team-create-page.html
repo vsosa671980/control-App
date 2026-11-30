@@ -1,0 +1,29 @@
+<h1>Crear equipo</h1>
+
+<form class="team-form" (submit)="$event.preventDefault()">
+  <label class="form-field">
+    <span>Nombre del equipo</span>
+    <input type="text" name="teamName" required minlength="2" autocomplete="organization" />
+  </label>
+
+  <label class="form-field">
+    <span>Escudo del club</span>
+    <input
+      type="file"
+      name="crest"
+      accept="image/*"
+      required
+      (change)="onCrestChange($event)"
+    />
+  </label>
+
+  @if (formError()) {
+    <p class="form-error" role="alert">{{ formError() }}</p>
+  }
+
+  @if (crestPreviewUrl(); as previewUrl) {
+    <img class="crest-preview" [src]="previewUrl" alt="Vista previa del escudo" />
+  }
+
+  <button class="button" type="submit" disabled>Crear equipo</button>
+</form>

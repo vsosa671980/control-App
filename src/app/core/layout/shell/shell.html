@@ -1,0 +1,15 @@
+<main class="content">
+  <router-outlet />
+</main>
+<nav class="bottom-nav" aria-label="Navegación principal">
+  @for (link of links; track link.path) {
+    <a
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [attr.aria-label]="link.label"
+      [title]="link.label"
+    >
+      <lucide-icon [img]="link.icon" aria-hidden="true"></lucide-icon>
+    </a>
+  }
+</nav>

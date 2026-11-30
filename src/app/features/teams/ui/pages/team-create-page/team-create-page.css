@@ -1,0 +1,40 @@
+.team-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 32rem;
+  min-width: 0;
+}
+
+.form-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.form-field input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+
+.form-field input[type='file'] {
+  font-size: 0.75rem;
+}
+
+.team-form .button {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+
+.crest-preview {
+  max-width: 100%;
+}

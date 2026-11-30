@@ -1,1 +1,65 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primary: #0b6b3a;
+  --color-primary-contrast: #ffffff;
+  --color-bg: #f4f6f5;
+  --color-surface: #ffffff;
+  --color-text: #1b1f1d;
+  --color-muted: #66706b;
+  --color-danger: #c62828;
+  --color-warning: #ef6c00;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius: 12px;
+  --tap-target: 48px;
+  --nav-height: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  /* background: var(--color-primary); */
+  border-color:var(--color-primary);
+  border-style: solid;
+  background: transparent;
+  border-width: 2px;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.1s;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--color-primary) 85%, black);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-warning);
+  outline-offset: 2px;
+}

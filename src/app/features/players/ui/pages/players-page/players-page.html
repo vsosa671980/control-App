@@ -1,0 +1,63 @@
+<div class="page-heading">
+  <h1>Plantilla</h1>
+  <a class="button add-player-button" routerLink="/configuracion/jugadores/nuevo">
+    Añadir jugador
+  </a>
+</div>
+
+@for (group of groups(); track group.position.id) {
+  <section class="group">
+    <h2 class="group-title">{{ group.position.name }}</h2>
+    <ul class="list">
+      @for (player of group.players; track player.id) {
+        <li class="player">
+          @if (editingPlayerId() === player.id) {
+            <input
+              #dorsalInput
+              class="dorsal-input"
+              type="number"
+              min="0"
+              step="1"
+              [value]="dorsalDraft()"
+              (input)="updateDorsalDraft(dorsalInput.value)"
+              (keydown.enter)="saveDorsal(player.id, dorsalInput)"
+              (blur)="saveDorsal(player.id, dorsalInput)"
+              aria-label="Dorsal del jugador"
+            />
+          } @else {
+            <span class="dorsal">{{ player.dorsal ?? '–' }}</span>
+          }
+          <span class="avatar">
+            @if (player.photo) {
+              <img [src]="player.photo" [alt]="player.name + ' ' + player.surname" />
+            } @else {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+              </svg>
+            }
+          </span>
+          <span class="name">{{ player.name }} {{ player.surname }}</span>
+          <button
+            class="edit-button"
+            type="button"
+            [attr.aria-label]="'Editar dorsal de ' + player.name"
+            (click)="startEditing(player)"
+          >
+            <lucide-icon [img]="Pencil" aria-hidden="true"></lucide-icon>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+} @empty {
+  <p class="empty">Todavía no hay jugadores.</p>
+}

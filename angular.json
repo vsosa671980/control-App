@@ -23,6 +23,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "TestJsonData",
+                "output": "TestJsonData"
               }
             ],
             "styles": ["src/styles.css"]

@@ -19,6 +19,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(1),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '2',
@@ -28,6 +29,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(1),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '3',
@@ -37,6 +39,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(2),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '4',
@@ -46,6 +49,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(2),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '5',
@@ -55,6 +59,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(2),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '6',
@@ -64,6 +69,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(3),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '7',
@@ -73,6 +79,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(3),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '8',
@@ -82,6 +89,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(4),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '9',
@@ -91,6 +99,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(4),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '10',
@@ -100,6 +109,7 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(5),
     team: 1,
     photo: null,
+    state: 'active',
   },
   {
     id: '11',
@@ -109,6 +119,27 @@ const INITIAL_PLAYERS: Player[] = [
     position: positionById(6),
     team: 1,
     photo: null,
+    state: 'active',
+  },
+  {
+    id: '12',
+    name: 'Carlos',
+    surname: 'Delgado Rubio',
+    dorsal: null,
+    position: positionById(7),
+    team: 1,
+    photo: null,
+    state: 'active',
+  },
+  {
+    id: '13',
+    name: 'Carlos',
+    surname: 'Delgado Rubio',
+    dorsal: null,
+    position: positionById(7),
+    team: 1,
+    photo: null,
+    state: 'active',
   },
 ];
 
@@ -127,6 +158,7 @@ export class PlayersStore {
         team: 1,
         dorsal,
         photo: null,
+        state: 'active',
       },
     ]);
   }

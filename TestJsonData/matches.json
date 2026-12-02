@@ -1,0 +1,584 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "description": "Amarilla"
+    },
+    {
+      "id": 2,
+      "description": "Roja"
+    }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "date": "2026-03-15T11:30:00",
+      "address": "Campo Municipal Las Rozas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "finished"
+    },
+    {
+      "id": 2,
+      "date": "2026-03-22T10:00:00",
+      "address": "Ciudad Deportiva Vallecas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "finished"
+    },
+    {
+      "id": 3,
+      "date": "2026-04-05T12:00:00",
+      "address": "Campo Municipal Las Rozas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "finished"
+    },
+    {
+      "id": 4,
+      "date": "2026-04-12T11:30:00",
+      "address": "Polideportivo Los Pinos, Getafe",
+      "duration": 60,
+      "teamId": 1,
+      "state": "half_time"
+    },
+    {
+      "id": 5,
+      "date": "2026-04-19T11:30:00",
+      "address": "Campo Municipal Las Rozas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "scheduled"
+    }
+  ],
+  "matchEvents": [
+    {
+      "id": 1,
+      "matchId": 1
+    },
+    {
+      "id": 2,
+      "matchId": 1
+    },
+    {
+      "id": 3,
+      "matchId": 1
+    },
+    {
+      "id": 4,
+      "matchId": 2
+    },
+    {
+      "id": 5,
+      "matchId": 2
+    },
+    {
+      "id": 6,
+      "matchId": 3
+    },
+    {
+      "id": 7,
+      "matchId": 4
+    }
+  ],
+  "goals": [
+    {
+      "id": 1,
+      "eventId": 1,
+      "playerId": 8,
+      "goalTime": 12
+    },
+    {
+      "id": 2,
+      "eventId": 2,
+      "playerId": 7,
+      "goalTime": 40
+    },
+    {
+      "id": 3,
+      "eventId": 3,
+      "playerId": 9,
+      "goalTime": 52
+    },
+    {
+      "id": 4,
+      "eventId": 4,
+      "playerId": 8,
+      "goalTime": 20
+    },
+    {
+      "id": 5,
+      "eventId": 5,
+      "playerId": 8,
+      "goalTime": 48
+    },
+    {
+      "id": 6,
+      "eventId": 6,
+      "playerId": 7,
+      "goalTime": 33
+    },
+    {
+      "id": 7,
+      "eventId": 7,
+      "playerId": 9,
+      "goalTime": 8
+    }
+  ],
+  "matchCards": [
+    {
+      "id": 1,
+      "cardId": 1,
+      "matchId": 1,
+      "playerId": 4
+    },
+    {
+      "id": 2,
+      "cardId": 1,
+      "matchId": 2,
+      "playerId": 5
+    },
+    {
+      "id": 3,
+      "cardId": 2,
+      "matchId": 2,
+      "playerId": 3
+    }
+  ],
+  "matchTimeRecords": [
+    {
+      "id": 1,
+      "matchId": 1,
+      "playerId": 1,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 2,
+      "matchId": 1,
+      "playerId": 3,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 3,
+      "matchId": 1,
+      "playerId": 4,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 4,
+      "matchId": 1,
+      "playerId": 5,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 5,
+      "matchId": 1,
+      "playerId": 6,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 6,
+      "matchId": 1,
+      "playerId": 7,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 7,
+      "matchId": 1,
+      "playerId": 8,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 8,
+      "matchId": 1,
+      "playerId": 9,
+      "isEntry": true,
+      "timestamp": "2026-03-15T11:30:00"
+    },
+    {
+      "id": 9,
+      "matchId": 1,
+      "playerId": 1,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:05:00"
+    },
+    {
+      "id": 10,
+      "matchId": 1,
+      "playerId": 2,
+      "isEntry": true,
+      "timestamp": "2026-03-15T12:05:00"
+    },
+    {
+      "id": 11,
+      "matchId": 1,
+      "playerId": 2,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 12,
+      "matchId": 1,
+      "playerId": 3,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 13,
+      "matchId": 1,
+      "playerId": 4,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 14,
+      "matchId": 1,
+      "playerId": 5,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 15,
+      "matchId": 1,
+      "playerId": 6,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 16,
+      "matchId": 1,
+      "playerId": 7,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 17,
+      "matchId": 1,
+      "playerId": 8,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 18,
+      "matchId": 1,
+      "playerId": 9,
+      "isEntry": false,
+      "timestamp": "2026-03-15T12:30:00"
+    },
+    {
+      "id": 19,
+      "matchId": 2,
+      "playerId": 2,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 20,
+      "matchId": 2,
+      "playerId": 3,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 21,
+      "matchId": 2,
+      "playerId": 4,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 22,
+      "matchId": 2,
+      "playerId": 5,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 23,
+      "matchId": 2,
+      "playerId": 6,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 24,
+      "matchId": 2,
+      "playerId": 7,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 25,
+      "matchId": 2,
+      "playerId": 8,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 26,
+      "matchId": 2,
+      "playerId": 9,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:00:00"
+    },
+    {
+      "id": 27,
+      "matchId": 2,
+      "playerId": 6,
+      "isEntry": false,
+      "timestamp": "2026-03-22T10:30:00"
+    },
+    {
+      "id": 28,
+      "matchId": 2,
+      "playerId": 1,
+      "isEntry": true,
+      "timestamp": "2026-03-22T10:30:00"
+    },
+    {
+      "id": 29,
+      "matchId": 2,
+      "playerId": 3,
+      "isEntry": false,
+      "timestamp": "2026-03-22T10:55:00"
+    },
+    {
+      "id": 30,
+      "matchId": 2,
+      "playerId": 2,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 31,
+      "matchId": 2,
+      "playerId": 4,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 32,
+      "matchId": 2,
+      "playerId": 5,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 33,
+      "matchId": 2,
+      "playerId": 7,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 34,
+      "matchId": 2,
+      "playerId": 8,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 35,
+      "matchId": 2,
+      "playerId": 9,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 36,
+      "matchId": 2,
+      "playerId": 1,
+      "isEntry": false,
+      "timestamp": "2026-03-22T11:00:00"
+    },
+    {
+      "id": 37,
+      "matchId": 3,
+      "playerId": 1,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 38,
+      "matchId": 3,
+      "playerId": 3,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 39,
+      "matchId": 3,
+      "playerId": 4,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 40,
+      "matchId": 3,
+      "playerId": 5,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 41,
+      "matchId": 3,
+      "playerId": 6,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 42,
+      "matchId": 3,
+      "playerId": 7,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 43,
+      "matchId": 3,
+      "playerId": 8,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 44,
+      "matchId": 3,
+      "playerId": 9,
+      "isEntry": true,
+      "timestamp": "2026-04-05T12:00:00"
+    },
+    {
+      "id": 45,
+      "matchId": 3,
+      "playerId": 1,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 46,
+      "matchId": 3,
+      "playerId": 3,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 47,
+      "matchId": 3,
+      "playerId": 4,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 48,
+      "matchId": 3,
+      "playerId": 5,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 49,
+      "matchId": 3,
+      "playerId": 6,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 50,
+      "matchId": 3,
+      "playerId": 7,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 51,
+      "matchId": 3,
+      "playerId": 8,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 52,
+      "matchId": 3,
+      "playerId": 9,
+      "isEntry": false,
+      "timestamp": "2026-04-05T13:00:00"
+    },
+    {
+      "id": 53,
+      "matchId": 4,
+      "playerId": 1,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 54,
+      "matchId": 4,
+      "playerId": 3,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 55,
+      "matchId": 4,
+      "playerId": 4,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 56,
+      "matchId": 4,
+      "playerId": 5,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 57,
+      "matchId": 4,
+      "playerId": 6,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 58,
+      "matchId": 4,
+      "playerId": 7,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 59,
+      "matchId": 4,
+      "playerId": 8,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 60,
+      "matchId": 4,
+      "playerId": 9,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:30:00"
+    },
+    {
+      "id": 61,
+      "matchId": 4,
+      "playerId": 1,
+      "isEntry": false,
+      "timestamp": "2026-04-12T11:50:00"
+    },
+    {
+      "id": 62,
+      "matchId": 4,
+      "playerId": 2,
+      "isEntry": true,
+      "timestamp": "2026-04-12T11:50:00"
+    }
+  ]
+}

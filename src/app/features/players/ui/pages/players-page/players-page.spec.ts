@@ -26,6 +26,7 @@ describe('PlayersPage', () => {
       'Delantero',
       'Delegado',
       'Entrenador',
+      'Suplente',
     ]);
   });
 

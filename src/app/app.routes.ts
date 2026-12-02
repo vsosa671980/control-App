@@ -19,6 +19,27 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'partidos/nuevo',
+        loadComponent: () =>
+          import('./features/matches/ui/pages/match-create-page/match-create-page').then(
+            (m) => m.MatchCreatePage,
+          ),
+      },
+      {
+        path: 'partidos/:id/convocatoria',
+        loadComponent: () =>
+          import('./features/matches/ui/pages/match-squad-page/match-squad-page').then(
+            (m) => m.MatchSquadPage,
+          ),
+      },
+      {
+        path: 'partidos/:id/registro',
+        loadComponent: () =>
+          import('./features/matches/ui/pages/match-record-page/match-record-page').then(
+            (m) => m.MatchRecordPage,
+          ),
+      },
+      {
         path: 'entrenamientos',
         loadComponent: () =>
           import('./features/trainings/ui/pages/trainings-page/trainings-page').then(

@@ -1,0 +1,41 @@
+<h1>Dar de alta partido</h1>
+
+@if (matchStatus() === 'loading') {
+  <p role="status">Cargando partidos...</p>
+} @else if (matchStatus() === 'error') {
+  <p role="alert">No se han podido cargar los partidos. Inténtalo de nuevo antes de guardar.</p>
+  <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+}
+
+<form class="match-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <label class="form-field">
+    <span>Fecha y hora</span>
+    <input type="datetime-local" formControlName="date" required />
+    @if (form.controls.date.touched && form.controls.date.invalid) {
+      <span class="field-error" role="alert">Indica la fecha y hora del partido.</span>
+    }
+  </label>
+
+  <label class="form-field">
+    <span>Lugar</span>
+    <input type="text" formControlName="address" required />
+    @if (form.controls.address.touched && form.controls.address.invalid) {
+      <span class="field-error" role="alert">Indica el lugar del partido.</span>
+    }
+  </label>
+
+  <label class="form-field">
+    <span>Duración en minutos</span>
+    <input type="number" formControlName="duration" min="1" step="1" inputmode="numeric" required />
+    @if (form.controls.duration.touched && form.controls.duration.invalid) {
+      <span class="field-error" role="alert">Indica un número entero mayor que 0.</span>
+    }
+  </label>
+
+  <div class="form-actions">
+    <a class="button secondary-button" routerLink="/partidos">Cancelar</a>
+    <button class="button" type="submit" [disabled]="matchStatus() !== 'ready'">
+      Guardar partido
+    </button>
+  </div>
+</form>

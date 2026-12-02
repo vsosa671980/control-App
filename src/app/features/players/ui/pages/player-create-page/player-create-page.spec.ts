@@ -66,6 +66,6 @@ describe('PlayerCreatePage', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelectorAll('[role="alert"]').length).toBe(3);
-    expect(TestBed.inject(PlayersStore).players()).toHaveLength(11);
+    expect(TestBed.inject(PlayersStore).players()).toHaveLength(13);
   });
 });

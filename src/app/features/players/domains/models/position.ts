@@ -11,4 +11,5 @@ export const POSITIONS: readonly Position[] = [
   { id: 4, name: 'Delantero' },
   { id: 5, name: 'Delegado' },
   { id: 6, name: 'Entrenador' },
+  { id: 7, name: 'Suplente' },
 ];

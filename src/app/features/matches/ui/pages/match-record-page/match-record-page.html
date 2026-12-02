@@ -1,0 +1,55 @@
+<a class="back" routerLink="/partidos">← Volver a partidos</a>
+
+@if (matchStatus() === 'loading') {
+  <p role="status">Cargando partido...</p>
+} @else if (matchStatus() === 'error') {
+  <p role="alert">No se han podido cargar los partidos.</p>
+  <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+} @else if (match(); as match) {
+  <h1>Registro del partido</h1>
+  <p class="summary">
+    <time [attr.datetime]="match.date">{{ match.date | date: 'dd/MM/yyyy HH:mm' }}</time>
+    · {{ match.address }}
+  </p>
+  @if (startEvent()) {
+    <p class="match-clock" role="timer" aria-label="Tiempo de partido">{{ matchClock() }}</p>
+  } @else {
+    <p role="alert">Este partido figura en curso, pero no tiene registro de inicio.</p>
+  }
+
+  @for (group of groups(); track group.position.id) {
+    <section class="group">
+      <h2 class="group-title">{{ group.position.name }}</h2>
+      <ul class="list">
+        @for (row of group.players; track row.player.id) {
+          <li class="player">
+            <span class="dorsal">{{ row.player.dorsal ?? '–' }}</span>
+            <span class="name">{{ row.player.name }} {{ row.player.surname }}</span>
+            @if (startEvent() && canChangePosition(row)) {
+              <span class="player-time" [attr.aria-label]="spoken(row.player)">{{
+                clock(row.player)
+              }}</span>
+              <select
+                #positionSelect
+                class="position-select"
+                [id]="'position-' + row.player.id"
+                [attr.aria-label]="'Posición de ' + row.player.name"
+                (change)="changePosition(row.player, positionSelect)"
+              >
+                @for (option of changeablePositions; track option.id) {
+                  <option [value]="option.id" [selected]="option.id === row.position.id">
+                    {{ option.name }}
+                  </option>
+                }
+              </select>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p class="empty">Este equipo todavía no tiene jugadores.</p>
+  }
+} @else {
+  <p role="alert">No se ha encontrado un partido en curso con ese identificador.</p>
+}

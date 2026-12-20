@@ -1,0 +1,9 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace AppControl.Api.Contracts.Auth;
+
+public sealed record RegisterRequest(
+    [Required, EmailAddress]
+    string Email,
+    [Required, MinLength(6), RegularExpression(@"^(?=.*[a-zA-Z])(?=.*[0-9]).+$"),] 
+    string Password);

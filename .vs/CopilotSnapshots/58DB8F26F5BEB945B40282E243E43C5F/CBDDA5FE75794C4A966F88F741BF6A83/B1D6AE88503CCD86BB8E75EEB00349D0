@@ -1,0 +1,23 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AppControl.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class RegisterRequestController : ControllerBase
+    {
+
+       public RegisterRequestController()
+        {
+        }
+        [HttpPost]
+        public IActionResult Post([FromBody] RegisterRequest request)
+        {
+            // Aquí puedes implementar la lógica para manejar la solicitud de registro.
+            // Por ejemplo, podrías guardar la solicitud en una base de datos o enviarla a un servicio de correo electrónico.
+            // Para este ejemplo, simplemente devolvemos un mensaje de éxito.
+            return Ok(new { message = "Solicitud de registro recibida." });
+        }
+    }
+}

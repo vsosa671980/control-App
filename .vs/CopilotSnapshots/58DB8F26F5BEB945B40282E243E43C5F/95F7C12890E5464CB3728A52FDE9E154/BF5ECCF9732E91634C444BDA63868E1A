@@ -1,0 +1,55 @@
+﻿using AppControl.Api.Contracts.Auth;
+using AppControl.Application.Auth;
+using AppControl.Infrastructure.Auth;
+using AppControl.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace AppControl.Api.Controllers;
+
+[ApiController]
+[Route("auth")]
+[AllowAnonymous]
+public sealed class AuthController(
+    AppControlDbContext db,
+    IPasswordHasher passwordHasher,
+    IJwtTokenService tokenService) : ControllerBase
+{
+    /// <summary>Valida email y contraseña y devuelve un JWT con el equipo del usuario, si tiene uno.</summary>
+    [HttpPost("login")]
+    [ProducesResponseType<LoginResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Login(LoginRequest request, CancellationToken ct)
+    {
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        var user = await db.Users
+           .AsNoTracking()
+           .Include(u => u.TeamMembers)
+           .Include(u => u.UserRoles)
+               .ThenInclude(ur => ur.Rol)
+           .SingleOrDefaultAsync(u => u.Email == email, ct);
+
+        // Mismo mensaje si no existe el usuario o la contraseña es incorrecta,
+        // para no revelar qué emails están registrados.
+        if (user is null || !passwordHasher.Verify(request.Password, user.PasswordHash))
+        {
+            return Problem(
+                statusCode: StatusCodes.Status401Unauthorized,
+                title: "Email o contraseña incorrectos.");
+        }
+
+        // De momento un usuario trabaja con un único equipo: el primero.
+        var membership = user.TeamMembers.OrderBy(m => m.TeamId).FirstOrDefault();
+
+        var appRoles = user.UserRoles
+            .Select(ur => ur.Rol.Description)
+            .Distinct()
+            .ToArray();
+        var token = tokenService.Create(
+       user.Id, user.Email, membership?.TeamId, appRoles);
+
+        return Ok(new LoginResponse(token.Token, token.ExpiresAt, membership?.TeamId));
+    }
+}

@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: app-control-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5435:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: app-control-pgadmin
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5050:80"
+    volumes:
+      - ./pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+

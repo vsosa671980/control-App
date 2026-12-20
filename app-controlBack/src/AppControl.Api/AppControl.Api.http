@@ -1,0 +1,270 @@
+@AppControl.Api_HostAddress = http://localhost:5010
+@email = entrenador@ejemplo.test
+@password = cambiar
+
+GET {{AppControl.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+### Auth ------------------------------------------------------------------
+
+POST {{AppControl.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}1"
+}
+
+###
+
+# @name login
+POST {{AppControl.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+GET {{AppControl.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+### Teams -------------------------------------------------------------------
+
+POST {{AppControl.Api_HostAddress}}/api/teams
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Mi equipo",
+  "crestUrl": null
+}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/teams/me
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{AppControl.Api_HostAddress}}/api/teams/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Mi equipo renombrado",
+  "crestUrl": null
+}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/teams/me/members
+Authorization: Bearer {{token}}
+
+###
+
+POST {{AppControl.Api_HostAddress}}/api/teams/me/members
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "otro@ejemplo.test",
+  "role": "coach"
+}
+
+###
+
+### Catálogos ---------------------------------------------------------------
+
+GET {{AppControl.Api_HostAddress}}/api/positions
+Authorization: Bearer {{token}}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/cards
+Authorization: Bearer {{token}}
+
+###
+
+### Jugadores -----------------------------------------------------------------
+
+GET {{AppControl.Api_HostAddress}}/api/players
+Authorization: Bearer {{token}}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/players?state=active
+Authorization: Bearer {{token}}
+
+###
+
+# @name createPlayer
+POST {{AppControl.Api_HostAddress}}/api/players
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nuevo",
+  "surname": "Jugador",
+  "positionId": 3,
+  "dorsal": 77,
+  "photoUrl": null
+}
+
+###
+
+@playerId = {{createPlayer.response.body.id}}
+
+GET {{AppControl.Api_HostAddress}}/api/players/{{playerId}}
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{AppControl.Api_HostAddress}}/api/players/{{playerId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nuevo",
+  "surname": "Jugador",
+  "positionId": 3,
+  "dorsal": 77,
+  "photoUrl": null,
+  "state": "active"
+}
+
+###
+
+DELETE {{AppControl.Api_HostAddress}}/api/players/{{playerId}}
+Authorization: Bearer {{token}}
+
+###
+
+### Plantillas de partido -----------------------------------------------------
+
+# @name createTemplate
+POST {{AppControl.Api_HostAddress}}/api/match-templates
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Liga local",
+  "address": "Campo Municipal",
+  "durationMin": 60
+}
+
+###
+
+@templateId = {{createTemplate.response.body.id}}
+
+GET {{AppControl.Api_HostAddress}}/api/match-templates
+Authorization: Bearer {{token}}
+
+###
+
+### Partidos ------------------------------------------------------------------
+
+# @name createMatch
+POST {{AppControl.Api_HostAddress}}/api/matches
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matchDate": "2026-03-15T11:30:00Z",
+  "templateId": {{templateId}}
+}
+
+###
+
+@matchId = {{createMatch.response.body.id}}
+
+GET {{AppControl.Api_HostAddress}}/api/matches
+Authorization: Bearer {{token}}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/matches/{{matchId}}
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{AppControl.Api_HostAddress}}/api/matches/{{matchId}}/squad
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "players": [
+    { "playerId": {{playerId}}, "isStarter": true }
+  ]
+}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/matches/{{matchId}}/squad
+Authorization: Bearer {{token}}
+
+###
+
+### Eventos de partido (solo se añaden; clientUuid hace el lote idempotente) --
+
+POST {{AppControl.Api_HostAddress}}/api/matches/{{matchId}}/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "events": [
+    { "clientUuid": "11111111-1111-1111-1111-111111111111", "type": "start", "eventTime": "2026-03-15T11:30:00Z" },
+    { "clientUuid": "22222222-2222-2222-2222-222222222222", "type": "goal", "eventTime": "2026-03-15T11:40:00Z", "playerId": {{playerId}} }
+  ]
+}
+
+###
+
+GET {{AppControl.Api_HostAddress}}/api/matches/{{matchId}}/events?active=true
+Authorization: Bearer {{token}}
+
+###
+
+### Entrenamientos -------------------------------------------------------------
+
+# @name createTraining
+POST {{AppControl.Api_HostAddress}}/api/trainings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "trainingDate": "2026-03-10",
+  "location": "Campo Municipal",
+  "attendance": [
+    { "playerId": {{playerId}}, "attended": true, "justification": null }
+  ]
+}
+
+###
+
+@trainingId = {{createTraining.response.body.id}}
+
+GET {{AppControl.Api_HostAddress}}/api/trainings
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{AppControl.Api_HostAddress}}/api/trainings/{{trainingId}}/attendance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "attendance": [
+    { "playerId": {{playerId}}, "attended": false, "justification": "Lesión" }
+  ]
+}
+
+###

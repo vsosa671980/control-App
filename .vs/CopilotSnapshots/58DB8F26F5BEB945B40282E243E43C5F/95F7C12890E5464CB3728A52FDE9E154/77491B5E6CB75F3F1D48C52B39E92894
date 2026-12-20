@@ -1,0 +1,111 @@
+﻿using System.Text;
+using AppControl.Application.Auth;
+using AppControl.Infrastructure.Auth;
+using AppControl.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// La cadena de conexión se lee de la configuración: en desarrollo, de
+// user-secrets (ConnectionStrings:AppControl); en producción, de una
+// variable de entorno (ConnectionStrings__AppControl).
+var connectionString =
+    builder.Configuration.GetConnectionString("AppControl")
+    ?? throw new InvalidOperationException(
+        "Falta la cadena de conexión 'ConnectionStrings:AppControl'.");
+
+builder.Services.AddDbContext<AppControlDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+// --- Autenticación JWT ---
+// El secreto va en user-secrets (Jwt:Secret) o en la variable de entorno Jwt__Secret.
+var jwtSection = builder.Configuration.GetSection(JwtOptions.SectionName);
+var jwtOptions = jwtSection.Get<JwtOptions>() ?? new JwtOptions();
+if (jwtOptions.Secret.Length < 32)
+{
+    throw new InvalidOperationException(
+        "Falta 'Jwt:Secret' o tiene menos de 32 caracteres.");
+}
+
+builder.Services.Configure<JwtOptions>(jwtSection);
+builder.Services.AddSingleton<IPasswordHasher, PasswordHasher>();
+builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IRegisterUserService, RegisterUserService>();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false; // conserva "sub", "team_id"... tal cual
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtOptions.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwtOptions.Audience,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Secret)),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromMinutes(1),
+            NameClaimType = "sub",
+            RoleClaimType = "role",
+        };
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("Administrador", policy =>
+        policy.RequireAuthenticatedUser()
+              .RequireClaim("app_role", "admin"));
+
+    options.AddPolicy("GestionarEquipo", policy =>
+        policy.RequireAuthenticatedUser()
+              .RequireClaim("team_id")
+              .RequireClaim("role", "owner", "coach"));
+});
+
+builder.Services.AddProblemDetails();
+builder.Services.AddControllers();
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("FrontendLocal", policy =>
+            policy.AllowAnyOrigin()
+                  .AllowAnyHeader()
+                  .AllowAnyMethod());
+    });
+}
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+        options.SwaggerEndpoint("/openapi/v1.json", "AppControl API"));
+    app.UseCors("FrontendLocal");
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Comprueba que la API llega a PostgreSQL. 200 si conecta, 503 si no.
+app.MapGet("/health", async (AppControlDbContext db, CancellationToken ct) =>
+    await db.Database.CanConnectAsync(ct)
+        ? Results.Ok(new { status = "ok", database = "ok" })
+        : Results.Json(new { status = "degraded", database = "unreachable" },
+            statusCode: StatusCodes.Status503ServiceUnavailable));
+
+app.MapControllers();
+
+app.Run();

@@ -1,6 +1,18 @@
 <h1>Dar de alta jugador</h1>
 
 <form class="player-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  @if (positionsStatus() === 'loading' || positionsStatus() === 'idle') {
+    <p>Cargando posiciones...</p>
+  } @else if (positionsStatus() === 'error') {
+    <p class="field-error" role="alert">
+      No se pudieron cargar las posiciones. Comprueba la conexión.
+    </p>
+    <button class="button secondary-button" type="button" (click)="retryCatalogs()">
+      Reintentar
+    </button>
+  } @else if (positions().length === 0) {
+    <p class="field-error" role="alert">No hay posiciones disponibles.</p>
+  }
   <label class="form-field">
     <span>Nombre</span>
     <input type="text" formControlName="name" autocomplete="given-name" maxlength="50" required />
@@ -27,7 +39,7 @@
     <span>Posición</span>
     <select formControlName="positionId" required (change)="onPositionChange()">
       <option [ngValue]="null" disabled>Selecciona una posición</option>
-      @for (position of positions; track position.id) {
+      @for (position of positions(); track position.id) {
         <option [ngValue]="position.id">{{ position.name }}</option>
       }
     </select>
@@ -39,17 +51,27 @@
   @if (!isStaffPosition()) {
     <label class="form-field">
       <span>Dorsal <span class="optional">(opcional)</span></span>
-      <input type="number" formControlName="dorsal" min="0" step="1" inputmode="numeric" />
+      <input type="number" formControlName="dorsal" min="0" max="99" step="1" inputmode="numeric" />
       @if (form.controls.dorsal.touched && form.controls.dorsal.invalid) {
         <span class="field-error" role="alert">
-          El dorsal debe ser un número entero igual o mayor que 0.
+          El dorsal debe ser un número entero entre 0 y 99.
         </span>
       }
     </label>
   }
 
+  @if (saveError()) {
+    <p class="field-error" role="alert">{{ saveError() }}</p>
+  }
+
   <div class="form-actions">
     <a class="button secondary-button" routerLink="/jugadores">Cancelar</a>
-    <button class="button" type="submit">Guardar jugador</button>
+    <button
+      class="button"
+      type="submit"
+      [disabled]="saving() || positionsStatus() !== 'ready' || positions().length === 0"
+    >
+      Guardar jugador
+    </button>
   </div>
 </form>

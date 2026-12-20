@@ -1,20 +1,23 @@
 <h1>Crear equipo</h1>
+<p class="team-intro">Antes de continuar, crea tu equipo. Serás su propietario.</p>
 
-<form class="team-form" (submit)="$event.preventDefault()">
+<form class="team-form" (ngSubmit)="submit()">
   <label class="form-field">
     <span>Nombre del equipo</span>
-    <input type="text" name="teamName" required minlength="2" autocomplete="organization" />
+    <input
+      type="text"
+      name="teamName"
+      required
+      minlength="2"
+      autocomplete="organization"
+      [value]="teamName()"
+      (input)="updateTeamName($any($event.target).value)"
+    />
   </label>
 
   <label class="form-field">
-    <span>Escudo del club</span>
-    <input
-      type="file"
-      name="crest"
-      accept="image/*"
-      required
-      (change)="onCrestChange($event)"
-    />
+    <span>Escudo del club (opcional)</span>
+    <input type="file" name="crest" accept="image/*" (change)="onCrestChange($event)" />
   </label>
 
   @if (formError()) {
@@ -25,5 +28,7 @@
     <img class="crest-preview" [src]="previewUrl" alt="Vista previa del escudo" />
   }
 
-  <button class="button" type="submit" disabled>Crear equipo</button>
+  <button class="button" type="submit" [disabled]="loading()">
+    {{ loading() ? 'Creando…' : 'Crear equipo' }}
+  </button>
 </form>

@@ -1,0 +1,60 @@
+<h1>Estadísticas</h1>
+
+<section>
+  <h2>Asistencia a entrenamientos</h2>
+  <div class="filters">
+    <label>Jugador
+      <select [ngModel]="playerId()" (ngModelChange)="playerId.set($event)">
+        <option value="">Selecciona un jugador</option>
+        @for (player of options(); track player.id) {
+          <option [value]="player.id">{{ player.name }}</option>
+        }
+      </select>
+    </label>
+    <label>Desde <input type="date" [ngModel]="trainingFrom()" (ngModelChange)="trainingFrom.set($event)" /></label>
+    <label>Hasta <input type="date" [ngModel]="trainingTo()" (ngModelChange)="trainingTo.set($event)" /></label>
+  </div>
+  @if (trainings.loading()) {
+    <p>Cargando entrenamientos…</p>
+  } @else if (trainings.error()) {
+    <p role="alert">{{ trainings.error() }}</p>
+    <button type="button" (click)="trainings.load()">Reintentar</button>
+  } @else if (trainingFrom() && trainingTo() && trainingFrom() > trainingTo()) {
+    <p role="alert">La fecha inicial debe ser anterior a la final.</p>
+  } @else if (playerId()) {
+    <ul class="totals">
+      <li>Asistencias <strong>{{ attendance().attended }}</strong></li>
+      <li>Faltas justificadas <strong>{{ attendance().justified }}</strong></li>
+      <li>Faltas sin justificar <strong>{{ attendance().absent }}</strong></li>
+    </ul>
+    <p>Solo se cuentan entrenamientos con asistencia registrada para el jugador.</p>
+  }
+</section>
+
+<section>
+  <h2>Minutos en partidos</h2>
+  <div class="filters">
+    <label>Desde <input type="date" [ngModel]="matchFrom()" (ngModelChange)="matchFrom.set($event)" /></label>
+    <label>Hasta <input type="date" [ngModel]="matchTo()" (ngModelChange)="matchTo.set($event)" /></label>
+  </div>
+  @if (matches.status() === 'loading' || matches.status() === 'idle') {
+    <p>Cargando partidos…</p>
+  } @else if (matches.status() === 'error') {
+    <p role="alert">{{ matches.error() }}</p>
+    <button type="button" (click)="matches.load()">Reintentar</button>
+  } @else if (matchFrom() && matchTo() && matchFrom() > matchTo()) {
+    <p role="alert">La fecha inicial debe ser anterior a la final.</p>
+  } @else if (!matchStats().total) {
+    <p>No hay tiempo de juego registrado en partidos finalizados para estas fechas.</p>
+  } @else {
+    <p>Porcentaje del tiempo total jugado por el equipo en {{ matchStats().count }} partidos finalizados, incluidos los partidos sin convocatoria del jugador.</p>
+    @if (matches.error()) { <p role="status">{{ matches.error() }}</p> }
+    <ul class="players">
+      @for (row of matchStats().rows; track row.id) {
+        <li><span>{{ row.name }}</span><span>{{ (row.seconds / 60).toFixed(1) }} min · {{ row.percent }} %</span>
+          <progress [value]="row.percent" max="100" [attr.aria-label]="'Porcentaje de ' + row.name"></progress>
+        </li>
+      }
+    </ul>
+  }
+</section>

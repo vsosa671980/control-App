@@ -1,0 +1,90 @@
+<main class="selector">
+  <div class="ball" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#173c28" stroke-width="3" />
+      <path
+        d="M50 30 34 42l6 19h20l6-19-16-12ZM50 30V5M34 42 11 35M40 61 26 81M60 61l14 20M66 42l23-7"
+        stroke="#173c28"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <path d="m50 30-16 12 6 19h20l6-19-16-12Z" fill="#173c28" />
+    </svg>
+  </div>
+  <p class="eyebrow">TU BANQUILLO</p>
+  <h1>Elige tu equipo</h1>
+  <p class="intro">Selecciona el equipo con el que quieres trabajar.</p>
+
+  @if (state() === 'loading') {
+    <p class="message" role="status">Cargando tus equipos...</p>
+  } @else if (state() === 'error') {
+    <div class="notice" role="alert">
+      @if (errorKind() === 'session') {
+        <p>La sesión no está disponible o ha caducado. Inicia sesión de nuevo.</p>
+      } @else if (errorKind() === 'denied') {
+        <p>No se ha podido acceder a los equipos. Comprueba tu sesión y tus permisos.</p>
+      } @else if (errorKind() === 'invalid') {
+        <p>No se ha podido confirmar el equipo seleccionado. Vuelve a intentarlo.</p>
+      } @else if (!online()) {
+        <p>Estás sin conexión. Para cambiar de equipo necesitas conectarte.</p>
+      } @else if (errorKind() === 'transient') {
+        <p>
+          No se han podido cargar o seleccionar tus equipos. Para cambiar de equipo necesitas
+          conexión.
+        </p>
+      }
+      @if (canContinue()) {
+        <p>Puedes continuar con tu último equipo activo mientras tu sesión siga vigente.</p>
+        <button type="button" class="primary" (click)="continueCurrentTeam()">
+          Continuar con mi equipo actual
+        </button>
+      } @else if (errorKind() === 'offline' || errorKind() === 'transient') {
+        <p>
+          No se puede continuar con el equipo actual. Comprueba tu sesión y tus permisos cuando
+          vuelva la conexión.
+        </p>
+      }
+      @if (online()) {
+        <button type="button" class="retry" (click)="loadTeams()">Volver a intentar</button>
+      }
+    </div>
+  } @else if (teams().length === 0) {
+    <div class="notice">
+      <p>Todavía no perteneces a ningún equipo.</p>
+      <a class="primary" routerLink="/equipos/nuevo">Crear equipo</a>
+    </div>
+  } @else {
+    <ul class="teams" aria-label="Tus equipos">
+      @for (team of teams(); track team.id) {
+        <li>
+          <button
+            type="button"
+            class="team"
+            [disabled]="selecting() !== null"
+            (click)="selectTeam(team)"
+          >
+            <span class="crest">
+              @if (team.crestUrl) {
+                <img [src]="team.crestUrl" alt="" />
+              } @else {
+                <span aria-hidden="true">{{ team.name.slice(0, 1).toUpperCase() }}</span>
+              }
+            </span>
+            <span class="team-name"
+              >{{ team.name }}
+              @if (team.id === teamId()) {
+                <small>Equipo actual</small>
+              }
+            </span>
+            <span class="arrow" aria-hidden="true">{{
+              selecting() === team.id ? '...' : '→'
+            }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (selecting() !== null) {
+      <p class="message" role="status">Seleccionando equipo...</p>
+    }
+  }
+</main>

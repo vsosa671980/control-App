@@ -1,0 +1,272 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "description": "Amarilla"
+    },
+    {
+      "id": 2,
+      "description": "Roja"
+    }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "date": "2026-03-15T11:30:00",
+      "address": "Campo Municipal Las Rozas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "finished"
+    },
+    {
+      "id": 2,
+      "date": "2026-03-22T10:00:00",
+      "address": "Ciudad Deportiva Vallecas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "finished"
+    },
+    {
+      "id": 3,
+      "date": "2026-04-05T12:00:00",
+      "address": "Campo Municipal Las Rozas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "finished"
+    },
+    {
+      "id": 4,
+      "date": "2026-04-12T11:30:00",
+      "address": "Polideportivo Los Pinos, Getafe",
+      "duration": 60,
+      "teamId": 1,
+      "state": "half_time"
+    },
+    {
+      "id": 5,
+      "date": "2026-04-19T11:30:00",
+      "address": "Campo Municipal Las Rozas, Madrid",
+      "duration": 60,
+      "teamId": 1,
+      "state": "scheduled"
+    }
+  ],
+  "matchEvents": [
+    {
+      "id": 1,
+      "matchId": 1,
+      "timestamp": "2026-03-15T11:30:00.000Z",
+      "type": "start"
+    },
+    {
+      "id": 2,
+      "matchId": 1,
+      "timestamp": "2026-03-15T11:42:00.000Z",
+      "type": "goal",
+      "playerId": "8"
+    },
+    {
+      "id": 3,
+      "matchId": 1,
+      "timestamp": "2026-03-15T11:47:00.000Z",
+      "type": "opponent_goal"
+    },
+    {
+      "id": 4,
+      "matchId": 1,
+      "timestamp": "2026-03-15T11:49:00.000Z",
+      "type": "card",
+      "playerId": "4",
+      "cardId": 1
+    },
+    {
+      "id": 5,
+      "matchId": 1,
+      "timestamp": "2026-03-15T11:55:00.000Z",
+      "type": "half_time"
+    },
+    {
+      "id": 6,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:08:00.000Z",
+      "type": "resume"
+    },
+    {
+      "id": 7,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:10:00.000Z",
+      "type": "position_change",
+      "playerId": "5",
+      "fromPositionId": 2,
+      "toPositionId": 7
+    },
+    {
+      "id": 8,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:10:15.000Z",
+      "type": "position_change",
+      "playerId": "12",
+      "fromPositionId": 7,
+      "toPositionId": 2
+    },
+    {
+      "id": 9,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:15:00.000Z",
+      "type": "goal",
+      "playerId": "7"
+    },
+    {
+      "id": 10,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:17:00.000Z",
+      "type": "goal",
+      "playerId": "9"
+    },
+    {
+      "id": 11,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:18:00.000Z",
+      "type": "void",
+      "targetEventId": 10
+    },
+    {
+      "id": 12,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:22:00.000Z",
+      "type": "goal",
+      "playerId": "9"
+    },
+    {
+      "id": 13,
+      "matchId": 1,
+      "timestamp": "2026-03-15T12:30:00.000Z",
+      "type": "end"
+    },
+    {
+      "id": 14,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:00:00.000Z",
+      "type": "start"
+    },
+    {
+      "id": 15,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:14:00.000Z",
+      "type": "opponent_goal"
+    },
+    {
+      "id": 16,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:20:00.000Z",
+      "type": "goal",
+      "playerId": "8"
+    },
+    {
+      "id": 17,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:23:00.000Z",
+      "type": "card",
+      "playerId": "5",
+      "cardId": 1
+    },
+    {
+      "id": 18,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:28:00.000Z",
+      "type": "opponent_goal"
+    },
+    {
+      "id": 19,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:33:00.000Z",
+      "type": "card",
+      "playerId": "3",
+      "cardId": 2
+    },
+    {
+      "id": 20,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:38:00.000Z",
+      "type": "opponent_goal"
+    },
+    {
+      "id": 21,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:45:00.000Z",
+      "type": "half_time"
+    },
+    {
+      "id": 22,
+      "matchId": 2,
+      "timestamp": "2026-03-22T10:58:00.000Z",
+      "type": "resume"
+    },
+    {
+      "id": 23,
+      "matchId": 2,
+      "timestamp": "2026-03-22T11:08:00.000Z",
+      "type": "goal",
+      "playerId": "8"
+    },
+    {
+      "id": 24,
+      "matchId": 2,
+      "timestamp": "2026-03-22T11:20:00.000Z",
+      "type": "end"
+    },
+    {
+      "id": 25,
+      "matchId": 3,
+      "timestamp": "2026-04-05T12:00:00.000Z",
+      "type": "start"
+    },
+    {
+      "id": 26,
+      "matchId": 3,
+      "timestamp": "2026-04-05T12:33:00.000Z",
+      "type": "goal",
+      "playerId": "7"
+    },
+    {
+      "id": 27,
+      "matchId": 3,
+      "timestamp": "2026-04-05T12:41:00.000Z",
+      "type": "opponent_goal"
+    },
+    {
+      "id": 28,
+      "matchId": 3,
+      "timestamp": "2026-04-05T13:00:00.000Z",
+      "type": "end"
+    },
+    {
+      "id": 29,
+      "matchId": 4,
+      "timestamp": "2026-04-12T11:30:00.000Z",
+      "type": "start"
+    },
+    {
+      "id": 30,
+      "matchId": 4,
+      "timestamp": "2026-04-12T11:38:00.000Z",
+      "type": "goal",
+      "playerId": "9"
+    },
+    {
+      "id": 31,
+      "matchId": 4,
+      "timestamp": "2026-04-12T11:45:00.000Z",
+      "type": "position_change",
+      "playerId": "6",
+      "fromPositionId": 3,
+      "toPositionId": 4
+    },
+    {
+      "id": 32,
+      "matchId": 4,
+      "timestamp": "2026-04-12T11:50:00.000Z",
+      "type": "half_time"
+    }
+  ]
+}

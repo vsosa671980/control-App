@@ -39,6 +39,65 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+input:is([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], :not([type])),
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-target);
+  padding: 12px 14px;
+  border: 1px solid #cbd8cf;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgb(11 107 58 / 5%);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:is([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], :not([type]))::placeholder,
+textarea::placeholder {
+  color: #66776c;
+}
+
+input:is([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], :not([type])):focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+  outline-offset: 1px;
+  box-shadow: 0 2px 6px rgb(11 107 58 / 10%);
+}
+
+input:is([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], :not([type])):disabled,
+textarea:disabled {
+  background: var(--color-bg);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+input[type='checkbox']:focus-visible {
+  outline: 3px solid var(--color-warning);
+  outline-offset: 3px;
+}
+
+input[type='checkbox']:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

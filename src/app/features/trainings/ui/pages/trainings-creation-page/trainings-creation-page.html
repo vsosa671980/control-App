@@ -1,0 +1,115 @@
+<h1>Registro de entrenamiento</h1>
+
+@if (trainingsStore.error(); as error) {
+  <p role="alert">{{ error }}</p>
+}
+@if (!auth.canManageTeam()) {
+  <p role="alert">No tienes permiso para registrar entrenamientos.</p>
+}
+@if (trainingsStore.uncertain()) {
+  <a routerLink="/entrenamientos">Consultar entrenamientos</a>
+}
+@if (playersStore.status() === 'loading' || playersStore.status() === 'idle') {
+  <p role="status">Cargando jugadores...</p>
+}
+@if (playersStore.status() === 'error') {
+  <p role="alert">{{ playersStore.error() }}</p>
+  <button class="button" type="button" (click)="playersStore.load()">Reintentar</button>
+}
+@if (rosterChanged()) {
+  <p role="alert">La lista de jugadores ha cambiado. Revisa la asistencia antes de continuar.</p>
+  <button class="button" type="button" (click)="reviewRoster()">He revisado la asistencia</button>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="training-fields">
+    <div>
+      <label for="training-date">Fecha del entrenamiento</label>
+      <input type="date" id="training-date" formControlName="date" required />
+      @if (form.controls.date.touched && form.controls.date.invalid) {
+        <p role="alert">Indica la fecha del entrenamiento.</p>
+      }
+    </div>
+    <div>
+      <label for="training-location">Lugar del entrenamiento</label>
+      <input type="text" id="training-location" formControlName="location" maxlength="200" />
+    </div>
+  </div>
+
+  <h2>Asistencia</h2>
+  <ul class="list">
+    @for (player of teamPlayers(); track player.id) {
+      <li class="player">
+        <span class="dorsal">{{ player.dorsal ?? '–' }}</span>
+        <span class="avatar">
+          @if (player.photo) {
+            <img [src]="player.photo" [alt]="player.name + ' ' + player.surname" />
+          } @else {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+              <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+            </svg>
+          }
+        </span>
+        <span class="name">{{ player.name }} {{ player.surname }}</span>
+        <label class="attendance">
+          <input
+            #checkbox
+            type="checkbox"
+            [checked]="selectedPlayerIds().includes(player.id)"
+            (change)="togglePlayer(player.id, checkbox.checked)"
+          />
+          <span>Asistió</span>
+          <span class="visually-hidden">{{ player.name }} {{ player.surname }}</span>
+        </label>
+        <button
+          class="button"
+          type="button"
+          [attr.aria-label]="'Justificación de ' + player.name + ' ' + player.surname"
+          (click)="openJustification(player, justificationDialog)"
+        >
+          Justificar
+        </button>
+      </li>
+    } @empty {
+      @if (playersStore.status() === 'ready') {
+        <li>No hay jugadores registrados para este equipo.</li>
+      }
+    }
+  </ul>
+
+  <button class="button" type="submit" [disabled]="!canSave()">Registrar entrenamiento</button>
+</form>
+
+<dialog #justificationDialog aria-labelledby="justification-title">
+  @if (justificationPlayer(); as player) {
+    <h2 id="justification-title">Justificación de {{ player.name }} {{ player.surname }}</h2>
+    <label for="justification">Motivo de la ausencia</label>
+    <textarea
+      #justificationInput
+      id="justification"
+      rows="4"
+      maxlength="500"
+      [value]="justificationDraft()"
+      (input)="justificationDraft.set(justificationInput.value)"
+    ></textarea>
+    <div class="dialog-actions">
+      <button class="button" type="button" (click)="justificationDialog.close()">Cancelar</button>
+      <button
+        class="button"
+        type="button"
+        (click)="saveJustification(player.id, justificationDialog)"
+      >
+        Guardar
+      </button>
+    </div>
+  }
+</dialog>

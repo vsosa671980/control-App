@@ -1,3 +1,10 @@
 <header class="team-header">
-  <img [src]="logoSrc" alt="Escudo del equipo" />
+  @if (authStore.isAuthenticated()) {
+    <a class="team-selector" routerLink="/equipos" aria-label="Seleccionar equipo">
+      <img [src]="crest() || logoSrc" (error)="onCrestError()" alt="" />
+    </a>
+    <button type="button" class="logout-button" (click)="logout()">Cerrar sesión</button>
+  } @else {
+    <img [src]="logoSrc" alt="Escudo del equipo" />
+  }
 </header>

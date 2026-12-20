@@ -1,1 +1,101 @@
-<p>matches-page works!</p>
+<div class="page-heading">
+  <h1>Partidos</h1>
+  <a class="button" routerLink="/partidos/nuevo">Dar de alta partido</a>
+</div>
+
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (syncStatus() === 'pending' || syncStatus() === 'error') {
+  <p role="status">Hay eventos pendientes de sincronizar.</p>
+  <button class="button" type="button" (click)="sync()">Reintentar sincronización</button>
+} @else if (syncStatus() === 'syncing') {
+  <p role="status">Sincronizando eventos...</p>
+}
+
+<div class="search">
+  <label for="match-date">Buscar por fecha</label>
+  <div class="search-controls">
+    <input
+      #dateInput
+      id="match-date"
+      type="date"
+      [value]="searchDate()"
+      (input)="searchDate.set(dateInput.value)"
+    />
+    <button class="button" type="button" (click)="searchDate.set('')" [disabled]="!searchDate()">
+      Limpiar
+    </button>
+  </div>
+</div>
+
+<section aria-live="polite">
+  <h2>{{ searchDate() ? 'Partidos de la fecha seleccionada' : 'Últimos 5 partidos' }}</h2>
+  @if (matchStatus() === 'loading') {
+    <p role="status">Cargando partidos...</p>
+  } @else if (matchStatus() === 'error') {
+    <p role="alert">No se han podido cargar los partidos.</p>
+    <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+  } @else {
+    <ul class="match-list">
+      @for (match of visibleMatches(); track match.id) {
+        <li class="match">
+          @if (match.state === 'scheduled') {
+            <a class="match-link" [routerLink]="['/partidos', match.id, 'convocatoria']">
+              <time [attr.datetime]="match.date">{{ match.date | date: 'dd/MM/yyyy HH:mm' }}</time>
+              <span>{{ match.address }}</span>
+            </a>
+          } @else {
+            <time [attr.datetime]="match.date">{{ match.date | date: 'dd/MM/yyyy HH:mm' }}</time>
+            <span>{{ match.address }}</span>
+          }
+          <span>{{ match.duration }} min</span>
+          @switch (match.state) {
+            @case ('scheduled') {
+              <a
+                class="match-state match-state-scheduled"
+                [routerLink]="['/partidos', match.id, 'convocatoria']"
+                aria-label="Empezar registro del partido"
+              >
+                <span class="state-icon" aria-hidden="true"></span>
+                <span>Programado</span>
+              </a>
+            }
+            @case ('in_progress') {
+              <a
+                class="match-state match-state-in-progress"
+                [routerLink]="['/partidos', match.id, 'registro']"
+                aria-label="Registrando: abrir registro del partido"
+              >
+                <span class="state-icon" aria-hidden="true"></span>
+                <span>Registrando</span>
+              </a>
+            }
+            @case ('half_time') {
+              <a
+                class="match-state match-state-half-time"
+                [routerLink]="['/partidos', match.id, 'registro']"
+                aria-label="Descanso: abrir registro del partido"
+              >
+                <span class="state-icon" aria-hidden="true"></span>
+                <span>Descanso</span>
+              </a>
+            }
+            @case ('finished') {
+              <a
+                class="match-state match-state-finished"
+                [routerLink]="['/partidos', match.id, 'informe']"
+                aria-label="Finalizado: ver informe del partido"
+              >
+                <span class="state-icon" aria-hidden="true"></span>
+                <span>Finalizado</span>
+              </a>
+            }
+          }
+        </li>
+      } @empty {
+        <li class="empty">
+          {{ searchDate() ? 'No hay partidos para esta fecha.' : 'Todavía no hay partidos.' }}
+        </li>
+      }
+    </ul>
+  }
+</section>

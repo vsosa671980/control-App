@@ -1,0 +1,77 @@
+<a class="back no-print" routerLink="/partidos">← Volver a partidos</a>
+
+@if (storageError()) { <p role="alert" class="no-print">{{ storageError() }}</p> }
+@if (syncStatus() === 'pending' || syncStatus() === 'error') {
+  <p role="status" class="no-print">Hay eventos pendientes de sincronizar.</p>
+  <button class="button no-print" type="button" (click)="sync()">Reintentar sincronización</button>
+}
+@if (matchStatus() === 'loading') {
+  <p role="status">Cargando informe...</p>
+} @else if (matchStatus() === 'error') {
+  <p role="alert">No se han podido cargar los partidos.</p>
+  <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+} @else if (report(); as report) {
+  <h1>Informe del partido</h1>
+  <p class="summary">
+    <time [attr.datetime]="report.match.date">{{
+      report.match.date | date: 'dd/MM/yyyy HH:mm'
+    }}</time>
+    · {{ report.match.address }}
+  </p>
+
+  <p class="result" role="group" aria-label="Resultado final">
+    <span class="result-team">Nosotros</span>
+    <span class="result-score" data-test="report-score">
+      {{ report.score.own }} – {{ report.score.opponent }}
+    </span>
+    <span class="result-team">Rival</span>
+  </p>
+  <p class="duration">Duración: {{ clock(report.totalSeconds) }}</p>
+
+  <button class="button print-button no-print" type="button" (click)="print()">
+    Imprimir / PDF
+  </button>
+
+  <section class="block">
+    <h2>Cronología</h2>
+    <ol class="timeline">
+      @for (entry of report.timeline; track entry.eventIds[0]) {
+        <li class="entry entry-{{ entry.kind }}">
+          <span class="entry-time">{{ clock(entry.elapsedSeconds) }}</span>
+          <span class="entry-text">{{ entry.text }}</span>
+        </li>
+      } @empty {
+        <li class="empty">No hay eventos registrados.</li>
+      }
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Minutos jugados</h2>
+    <ul class="minutes">
+      @for (row of report.players; track row.player.id) {
+        <li class="minutes-row">
+          <span class="minutes-name">
+            <span class="dorsal">{{ row.player.dorsal ?? '–' }}</span>
+            {{ row.player.name }} {{ row.player.surname }}
+            <span class="minutes-position">{{ row.startingPosition }}</span>
+          </span>
+          <span class="minutes-time">{{ clock(row.playedSeconds) }}</span>
+          <span class="minutes-stats">
+            @if (row.goals > 0) {
+              <span>{{ row.goals }} {{ row.goals === 1 ? 'gol' : 'goles' }}</span>
+            }
+            @if (row.yellowCards > 0) {
+              <span>{{ row.yellowCards }} amarilla{{ row.yellowCards === 1 ? '' : 's' }}</span>
+            }
+            @if (row.redCards > 0) {
+              <span>Roja</span>
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+} @else {
+  <p role="alert">No se ha encontrado un partido finalizado con ese identificador.</p>
+}

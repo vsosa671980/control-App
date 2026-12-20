@@ -1,0 +1,52 @@
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.summary {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--color-muted);
+}
+
+.warnings {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-left: 4px solid #d97706;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.list {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.dorsal {
+  min-width: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.name {
+  flex: 1;
+}
+
+select {
+  min-height: 2.5rem;
+}

@@ -1,10 +1,19 @@
-
-<button class="button" type="button" routerLink="/configuracion/equipos/nuevo">
-  <i-lucide [img]="ShieldPlus"></i-lucide>
-  Crear Equipo
-</button>
-
-<button class="button" type="button" routerLink="/configuracion/jugadores/nuevo">
-  <i-lucide [img]="UserRoundPlus"></i-lucide>
-  Crear Jugador
-</button>
+<h1>Configuración</h1>
+<div class="button-container">
+  <button class="button" type="button" routerLink="/equipos/nuevo">
+    <i-lucide [img]="UsersRound"></i-lucide>
+    Crear equipo
+  </button>
+  <button class="button" type="button" routerLink="/configuracion/equipo">
+    <i-lucide [img]="UsersRound"></i-lucide>
+    Miembros del equipo
+  </button>
+  <button class="button" type="button" routerLink="/configuracion/jugadores/nuevo">
+    <i-lucide [img]="UserRoundPlus"></i-lucide>
+    Crear jugador
+  </button>
+  <button class="button" type="button" routerLink="/configuracion/plantillas">
+    <i-lucide [img]="ClipboardList"></i-lucide>
+    Plantillas de partido
+  </button>
+</div>

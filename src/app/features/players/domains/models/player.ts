@@ -10,4 +10,6 @@ export interface Player {
   dorsal: number | null;
   /** URL de la foto; null muestra un icono. */
   photo: string | null;
+  /** Estado del jugador. */
+  state: null | 'active' | 'inactive';
 }

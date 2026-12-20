@@ -1,0 +1,65 @@
+@if (match(); as match) {
+  <a class="back" [routerLink]="['/partidos', match.id, 'convocatoria']">← Volver a la convocatoria</a>
+} @else {
+  <a class="back" routerLink="/partidos">← Volver a partidos</a>
+}
+
+@if (storageError()) {
+  <p role="alert">{{ storageError() }}</p>
+}
+@if (matchStatus() === 'loading') {
+  <p role="status">Cargando partido...</p>
+} @else if (matchStatus() === 'error') {
+  <p role="alert">No se han podido cargar los partidos.</p>
+  <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+} @else if (match(); as match) {
+  <h1>Alineación</h1>
+  <p class="summary">
+    <time [attr.datetime]="match.date">{{ match.date | date: 'dd/MM/yyyy HH:mm' }}</time>
+    · {{ match.address }}
+  </p>
+
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @if (warnings().length) {
+    <ul class="warnings" role="status">
+      @for (warning of warnings(); track warning) {
+        <li>{{ warning }}</li>
+      }
+    </ul>
+  }
+
+  <ul class="list">
+    @for (player of players(); track player.id) {
+      <li class="player">
+        <span class="dorsal">{{ player.dorsal ?? '–' }}</span>
+        <span class="name">{{ player.name }} {{ player.surname }}</span>
+        <select
+          [attr.aria-label]="'Posición de ' + player.name + ' ' + player.surname"
+          [disabled]="saving()"
+          (change)="setPosition(player, $any($event.target).value)"
+        >
+          @for (option of optionsFor(player); track option.id) {
+            <option [value]="option.id" [selected]="option.id === positionOf(player)">
+              {{ option.name }}
+            </option>
+          }
+        </select>
+      </li>
+    } @empty {
+      <li class="empty">No hay jugadores convocados. Vuelve a la convocatoria.</li>
+    }
+  </ul>
+
+  <button
+    class="button start"
+    type="button"
+    [disabled]="saving() || !players().length"
+    (click)="start(match.id)"
+  >
+    Iniciar partido
+  </button>
+} @else {
+  <p role="alert">No se ha encontrado un partido programado con ese identificador.</p>
+}

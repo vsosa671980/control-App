@@ -175,27 +175,7 @@
 
 .login-form input {
   width: 100%;
-  min-height: 50px;
   margin-bottom: 12px;
-  padding: 0 14px;
-  border: 1px solid #dce5de;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--color-text);
-  font: inherit;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-
-.login-form input::placeholder {
-  color: #96a19a;
-}
-
-.login-form input:focus {
-  border-color: var(--color-primary);
-  outline: 0;
-  box-shadow: 0 0 0 3px rgb(11 107 58 / 12%);
 }
 
 .login-form button {
@@ -218,6 +198,17 @@
 .login-form button:focus-visible {
   outline: 3px solid var(--color-warning);
   outline-offset: 3px;
+}
+
+.login-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  margin: 4px 0 0;
+  color: var(--color-danger, #b3261e);
+  font-size: 0.9rem;
 }
 
 .login-help {

@@ -1,139 +1,165 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, inject, signal, untracked } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { AuthStore } from '../../../core/auth/auth-store';
 import { Player } from '../domains/models/player';
-import { POSITIONS } from '../domains/models/position';
-
-const positionById = (id: number) => {
-  const position = POSITIONS.find((item) => item.id === id);
-  if (!position) {
-    throw new Error(`Unknown position id: ${id}`);
-  }
-  return position;
-};
-
-const INITIAL_PLAYERS: Player[] = [
-  {
-    id: '1',
-    name: 'Lucas',
-    surname: 'Martín Ruiz',
-    dorsal: 1,
-    position: positionById(1),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '2',
-    name: 'Hugo',
-    surname: 'García López',
-    dorsal: 13,
-    position: positionById(1),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '3',
-    name: 'Mateo',
-    surname: 'Sánchez Gil',
-    dorsal: 2,
-    position: positionById(2),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '4',
-    name: 'Daniel',
-    surname: 'Pérez Mora',
-    dorsal: 4,
-    position: positionById(2),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '5',
-    name: 'Pablo',
-    surname: 'Romero Díaz',
-    dorsal: 5,
-    position: positionById(2),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '6',
-    name: 'Álvaro',
-    surname: 'Torres Vega',
-    dorsal: 8,
-    position: positionById(3),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '7',
-    name: 'Adrián',
-    surname: 'Navarro Cano',
-    dorsal: 10,
-    position: positionById(3),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '8',
-    name: 'Diego',
-    surname: 'Molina Ortiz',
-    dorsal: 9,
-    position: positionById(4),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '9',
-    name: 'Iván',
-    surname: 'Ramos Serrano',
-    dorsal: 11,
-    position: positionById(4),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '10',
-    name: 'Javier',
-    surname: 'Ortega Blanco',
-    dorsal: null,
-    position: positionById(5),
-    team: 1,
-    photo: null,
-  },
-  {
-    id: '11',
-    name: 'Carlos',
-    surname: 'Delgado Rubio',
-    dorsal: null,
-    position: positionById(6),
-    team: 1,
-    photo: null,
-  },
-];
+import { CreatePlayerInput, PlayerRepository } from '../domains/player-repository';
 
 @Injectable({ providedIn: 'root' })
 export class PlayersStore {
-  readonly players = signal<Player[]>(INITIAL_PLAYERS);
+  private readonly repository = inject(PlayerRepository);
+  private readonly auth = inject(AuthStore);
+  private readonly sessionKey = computed(() =>
+    this.auth.isAuthenticated() && this.auth.teamId() !== null
+      ? JSON.stringify([this.auth.token(), this.auth.teamId()])
+      : null,
+  );
+  private readonly activeKey = signal<string | null>(null);
+  private loadRequest = new Subscription();
 
-  add(name: string, surname: string, positionId: number, dorsal: number | null): void {
-    this.players.update((players) => [
-      ...players,
-      {
-        id: crypto.randomUUID(),
-        name,
-        surname,
-        position: positionById(positionId),
-        team: 1,
-        dorsal,
-        photo: null,
-      },
-    ]);
+  private readonly playerList = signal<Player[]>([]);
+  private readonly loadState = signal<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  private readonly errorMessage = signal<string | null>(null);
+
+  readonly players = computed(() =>
+    this.isCurrent() ? this.playerList().filter((player) => player.state !== 'inactive') : [],
+  );
+  readonly status = computed(() => (this.isCurrent() ? this.loadState() : 'idle'));
+  readonly error = computed(() => (this.isCurrent() ? this.errorMessage() : null));
+
+  constructor() {
+    this.syncSession();
+    effect(() => {
+      this.sessionKey();
+      untracked(() => this.syncSession());
+    });
   }
 
-  updateDorsal(playerId: string, dorsal: number | null): void {
-    this.players.update((players) =>
-      players.map((player) => (player.id === playerId ? { ...player, dorsal } : player)),
-    );
+  load(): void {
+    if (this.activeKey() !== this.sessionKey()) {
+      this.syncSession();
+      return;
+    }
+    if (!this.isCurrent()) return;
+    if (this.loadState() === 'loading') {
+      return;
+    }
+
+    this.loadState.set('loading');
+    this.errorMessage.set(null);
+    const key = this.activeKey();
+    this.loadRequest = this.repository.getAll().subscribe({
+      next: (players) => {
+        if (key !== this.sessionKey()) return;
+        this.playerList.set(players);
+        this.loadState.set('ready');
+      },
+      error: () => {
+        if (key !== this.sessionKey()) return;
+        this.loadState.set('error');
+        this.errorMessage.set('No se pudieron cargar los jugadores.');
+      },
+    });
+  }
+
+  /** Da de alta un jugador. Resuelve cuando el backend confirma la creación. */
+  add(name: string, surname: string, positionId: number, dorsal: number | null): Promise<Player> {
+    if (!this.isCurrent()) return Promise.reject(new Error('No hay una sesión de equipo activa.'));
+    const key = this.activeKey();
+    const input: CreatePlayerInput = { name, surname, positionId, dorsal };
+    return new Promise((resolve, reject) => {
+      this.repository.create(input).subscribe({
+        next: (player) => {
+          if (key !== this.sessionKey()) {
+            reject(new Error('La sesión ha cambiado.'));
+            return;
+          }
+          this.playerList.update((players) => [...players, player]);
+          resolve(player);
+        },
+        error: (error: unknown) => reject(error as Error),
+      });
+    });
+  }
+
+  /** Actualiza el dorsal manteniendo el resto de datos del jugador. */
+  updateDorsal(playerId: string, dorsal: number | null): Promise<void> {
+    const player = this.players().find((item) => item.id === playerId);
+    if (!player) {
+      return Promise.reject(new Error('No se encuentra el jugador en el equipo actual.'));
+    }
+    if (player.state === null) {
+      return Promise.reject(new Error('No se conoce el estado del jugador.'));
+    }
+
+    const state = player.state;
+    const key = this.activeKey();
+    return new Promise((resolve, reject) => {
+      this.repository
+        .update(playerId, {
+          name: player.name,
+          surname: player.surname,
+          positionId: player.position.id,
+          dorsal,
+          state,
+          photoUrl: player.photo,
+        })
+        .subscribe({
+          next: (updated) => {
+            if (key !== this.sessionKey()) {
+              reject(new Error('La sesión ha cambiado.'));
+              return;
+            }
+            this.playerList.update((players) =>
+              players.map((item) => (item.id === playerId ? updated : item)),
+            );
+            resolve();
+          },
+          error: (error: unknown) => reject(error as Error),
+        });
+    });
+  }
+
+  deactivate(playerId: string): Promise<void> {
+    const player = this.players().find((item) => item.id === playerId);
+    if (!player) return Promise.reject(new Error('No se encuentra el jugador.'));
+    const key = this.activeKey();
+    return new Promise((resolve, reject) => {
+      this.repository.update(playerId, {
+        name: player.name,
+        surname: player.surname,
+        positionId: player.position.id,
+        dorsal: player.dorsal,
+        state: 'inactive',
+        photoUrl: player.photo,
+      }).subscribe({
+        next: (updated) => {
+          if (key !== this.sessionKey()) {
+            reject(new Error('La sesión ha cambiado.'));
+            return;
+          }
+          this.playerList.update((players) =>
+            players.map((item) => item.id === playerId ? updated : item),
+          );
+          resolve();
+        },
+        error: (error: unknown) => reject(error),
+      });
+    });
+  }
+
+  private isCurrent(): boolean {
+    const key = this.sessionKey();
+    return key !== null && key === this.activeKey();
+  }
+
+  private syncSession(): void {
+    const key = this.sessionKey();
+    if (key === this.activeKey()) return;
+    this.loadRequest.unsubscribe();
+    this.activeKey.set(key);
+    this.playerList.set([]);
+    this.loadState.set('idle');
+    this.errorMessage.set(null);
+    if (key !== null) this.load();
   }
 }

@@ -1,0 +1,65 @@
+<h1>Miembros del equipo</h1>
+
+@if (status() === 'loading') {
+  <p class="empty">Cargando miembros…</p>
+} @else if (status() === 'error') {
+  <div class="empty">
+    <p>{{ loadError() }}</p>
+    <button class="button" type="button" (click)="load()">Reintentar</button>
+  </div>
+} @else {
+  @if (removeError()) {
+    <p class="form-error" role="alert">{{ removeError() }}</p>
+  }
+
+  <ul class="members-list">
+    @for (member of members(); track member.userId) {
+      <li class="member">
+        <span class="email">{{ member.email }}</span>
+        <span class="role">{{ member.role }}</span>
+        @if (authStore.canManageTeam()) {
+          <button
+            class="remove-button"
+            type="button"
+            [attr.aria-label]="'Quitar a ' + member.email"
+            (click)="removeMember(member.userId)"
+          >
+            Quitar
+          </button>
+        }
+      </li>
+    } @empty {
+      <p class="empty">Todavía no hay miembros.</p>
+    }
+  </ul>
+
+  @if (authStore.canManageTeam()) {
+    <h2>Añadir miembro</h2>
+    <form class="member-form" [formGroup]="form" (ngSubmit)="addMember()" novalidate>
+      <label class="form-field">
+        <span>Correo</span>
+        <input type="email" formControlName="email" autocomplete="email" required />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="field-error" role="alert">Escribe un correo válido.</span>
+        }
+      </label>
+
+      <label class="form-field">
+        <span>Rol</span>
+        <select formControlName="role" required>
+          <option value="owner">Propietario</option>
+          <option value="coach">Entrenador</option>
+          <option value="delegate">Delegado</option>
+        </select>
+      </label>
+
+      @if (formError()) {
+        <p class="form-error" role="alert">{{ formError() }}</p>
+      }
+
+      <button class="button" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Añadiendo…' : 'Añadir miembro' }}
+      </button>
+    </form>
+  }
+}

@@ -1,0 +1,160 @@
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.summary,
+.duration,
+.minutes-position,
+.empty {
+  color: var(--color-muted);
+}
+
+.summary {
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.result-score {
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.result-team {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.duration {
+  margin: var(--space-1) 0 var(--space-3);
+  text-align: center;
+}
+
+.print-button {
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.block {
+  margin-bottom: var(--space-4);
+}
+
+.timeline,
+.minutes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry,
+.minutes-row {
+  break-inside: avoid;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.entry {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.entry-time,
+.minutes-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.entry-time {
+  min-width: 5ch;
+  color: var(--color-primary);
+}
+
+.entry-start,
+.entry-half_time,
+.entry-resume,
+.entry-end {
+  color: var(--color-muted);
+}
+
+.entry-red {
+  color: var(--color-danger);
+}
+
+.minutes-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-3);
+}
+
+.minutes-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  font-weight: 600;
+}
+
+.dorsal {
+  min-width: 2ch;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.minutes-position {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.minutes-stats {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.minutes-stats:empty {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+
+  .entry,
+  .minutes-row {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}

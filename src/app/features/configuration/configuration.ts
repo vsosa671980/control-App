@@ -1,7 +1,6 @@
-import { Component} from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideAngularModule, ShieldPlus, UserRoundPlus } from 'lucide-angular';
-
+import { ClipboardList, LucideAngularModule, UserRoundPlus, UsersRound } from 'lucide-angular';
 
 @Component({
   selector: 'app-configuration',
@@ -10,8 +9,7 @@ import { LucideAngularModule, ShieldPlus, UserRoundPlus } from 'lucide-angular';
   styleUrls: ['./configuration.css'],
 })
 export class Configuration {
-
-  protected readonly ShieldPlus = ShieldPlus;
   protected readonly UserRoundPlus = UserRoundPlus;
-  
+  protected readonly UsersRound = UsersRound;
+  protected readonly ClipboardList = ClipboardList;
 }

@@ -1,1 +1,154 @@
-<p>trainings-page works!</p>
+<div class="page-heading">
+  <h1>Entrenamientos</h1>
+  @if (auth.canManageTeam()) {
+    <a class="button" routerLink="/entrenamientos/nuevo">Registrar</a>
+  }
+</div>
+
+@if (hasLocalTrainings) {
+  <p>
+    Hay entrenamientos guardados en este dispositivo. Se conservan sin migrar porque no identifican
+    el equipo.
+  </p>
+}
+
+<div class="search">
+  <label for="training-search-date">Buscar por fecha</label>
+  <div class="search-controls">
+    <input
+      #dateInput
+      id="training-search-date"
+      type="date"
+      [value]="searchDate()"
+      (input)="searchDate.set(dateInput.value)"
+    />
+    <button class="button" type="button" (click)="searchDate.set('')" [disabled]="!searchDate()">
+      Limpiar
+    </button>
+  </div>
+</div>
+
+@if (trainingsStore.loading()) {
+  <p role="status">Cargando entrenamientos...</p>
+}
+@if (trainingsStore.error(); as error) {
+  <p role="alert">{{ error }}</p>
+  @if (!trainingsStore.ready()) {
+    <button class="button" type="button" (click)="trainingsStore.load()">Reintentar</button>
+  }
+}
+
+@if (trainingsStore.ready()) {
+  <section aria-live="polite">
+    <h2>
+      {{ searchDate() ? 'Entrenamientos de la fecha seleccionada' : 'Entrenamientos registrados' }}
+    </h2>
+    <ul class="training-list">
+      @for (training of visibleTrainings(); track training.id) {
+        <li class="training">
+          @if (auth.canManageTeam()) {
+            <div class="training-actions">
+              <button class="training-action training-action--edit" type="button" (click)="edit(training)">Editar</button>
+              <button
+                class="training-action training-action--delete"
+                type="button"
+                (click)="remove(training.id)"
+                [disabled]="trainingsStore.saving()"
+              >
+                Borrar
+              </button>
+            </div>
+          }
+          @if (editingId() === training.id) {
+            <div class="training-edit">
+              <label class="edit-field"
+                >Fecha
+                <input
+                  type="date"
+                  [value]="editDate()"
+                  #dateEdit
+                  (input)="editDate.set(dateEdit.value)"
+              /></label>
+              <label class="edit-field"
+                >Lugar
+                <input
+                  type="text"
+                  maxlength="200"
+                  [value]="editLocation()"
+                  #locationEdit
+                  (input)="editLocation.set(locationEdit.value)"
+              /></label>
+              @for (entry of training.attendance; track entry.playerId) {
+                <div class="edit-attendance">
+                  <label class="edit-attendance-check"
+                    ><input
+                      type="checkbox"
+                      [checked]="editAttendance()[entry.playerId]?.attended"
+                      #attendanceEdit
+                      (change)="setAttendance(entry.playerId, attendanceEdit.checked)"
+                    />{{ entry.name }} asistió</label
+                  >
+                  @if (!editAttendance()[entry.playerId]?.attended) {
+                    <label class="edit-field"
+                      >Justificación
+                      <input
+                        type="text"
+                        maxlength="500"
+                        [value]="editAttendance()[entry.playerId]?.justification ?? ''"
+                        #reasonEdit
+                        (input)="setJustification(entry.playerId, reasonEdit.value)"
+                    /></label>
+                  }
+                </div>
+              }
+              <div class="edit-actions">
+                <button
+                  class="training-action training-action--save"
+                  type="button"
+                  [disabled]="trainingsStore.saving() || !editDate()"
+                  (click)="saveEdit(training.id)"
+                >
+                  Guardar cambios
+                </button>
+                <button class="training-action training-action--cancel" type="button" (click)="editingId.set(null)">Cancelar</button>
+              </div>
+            </div>
+          }
+          <h3>
+            <time [attr.datetime]="training.date">
+              {{ training.date.slice(8, 10) }}/{{ training.date.slice(5, 7) }}/{{
+                training.date.slice(0, 4)
+              }}
+            </time>
+            @if (training.location) {
+              <span> · {{ training.location }}</span>
+            }
+          </h3>
+          <ul class="attendance-list">
+            @for (entry of training.attendance; track entry.playerId) {
+              <li>
+                <strong>{{ entry.name }}</strong>
+                @if (entry.attended) {
+                  <span class="attended">Asistió</span>
+                } @else {
+                  <span>No asistió</span>
+                  <p>Justificación: {{ entry.justification || 'Sin justificación' }}</p>
+                }
+              </li>
+            } @empty {
+              <li>No hay jugadores registrados para este entrenamiento.</li>
+            }
+          </ul>
+        </li>
+      } @empty {
+        <li>
+          {{
+            searchDate()
+              ? 'No hay entrenamientos para esta fecha.'
+              : 'Todavía no hay entrenamientos registrados.'
+          }}
+        </li>
+      }
+    </ul>
+  </section>
+}

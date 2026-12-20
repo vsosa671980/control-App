@@ -1,0 +1,69 @@
+<a class="back" routerLink="/partidos">← Volver a partidos</a>
+
+@if (storageError()) { <p role="alert">{{ storageError() }}</p> }
+@if (matchStatus() === 'loading') {
+  <p role="status">Cargando partido...</p>
+} @else if (matchStatus() === 'error') {
+  <p role="alert">No se han podido cargar los partidos.</p>
+  <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+} @else if (match(); as match) {
+  <h1>Convocatoria</h1>
+  <p class="summary">
+    <time [attr.datetime]="match.date">{{ match.date | date: 'dd/MM/yyyy HH:mm' }}</time>
+    · {{ match.address }}
+  </p>
+
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  <h2>Seleccionar convocatoria</h2>
+  <p>Guarda la convocatoria antes de asignar la alineación. Es necesario tener conexión.</p>
+  @for (player of availablePlayers(); track player.id) {
+    @if (player.state !== 'inactive') {
+      <div class="selection-row" [class.selection-row--selected]="selected(player)">
+        <label class="selection-player"><input type="checkbox" [checked]="selected(player)" #selectedInput
+          (change)="select(player, selectedInput.checked)" /> <span>{{ player.name }} {{ player.surname }}</span></label>
+        @if (selected(player) && player.position.id <= 4) {
+          <label class="selection-starter"><input type="checkbox" [checked]="starter(player)" #starterInput
+            (change)="setStarter(player, starterInput.checked)" /> Titular</label>
+        }
+      </div>
+    }
+  }
+  <button class="button" type="button" [disabled]="saving()" (click)="saveSquad(match.id)">Guardar convocatoria</button>
+
+  @for (group of groups(); track group.position.id) {
+    <section class="group">
+      <h2 class="group-title">{{ group.position.name }}</h2>
+      <ul class="list">
+        @for (player of group.players; track player.id) {
+          <li class="player">
+            <span class="dorsal">{{ player.dorsal ?? '–' }}</span>
+            <span class="name">{{ player.name }} {{ player.surname }}</span>
+            @switch (iconFor(player)) {
+              @case ('recording') {
+                <span
+                  class="player-state player-state-recording"
+                  role="img"
+                  aria-label="Registrando tiempo"
+                ></span>
+              }
+              @case ('bench') {
+                <span
+                  class="player-state player-state-bench"
+                  role="img"
+                  aria-label="En el banquillo"
+                ></span>
+              }
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p class="empty">Este equipo todavía no tiene jugadores.</p>
+  }
+
+  @if (dirty()) { <p role="status">Guarda los cambios de convocatoria antes de continuar.</p> }
+  <button class="button start" type="button" [disabled]="saving() || dirty()" (click)="goToLineup(match.id)">Siguiente: alineación</button>
+} @else {
+  <p role="alert">No se ha encontrado un partido programado con ese identificador.</p>
+}

@@ -1,0 +1,54 @@
+<div class="page-heading">
+  <h1>Plantillas de partido</h1>
+  @if (canManage()) {
+    <a class="button" routerLink="/configuracion/plantillas/nueva">Añadir plantilla</a>
+  }
+</div>
+
+@if (deleteError()) {
+  <p role="alert">{{ deleteError() }}</p>
+}
+
+@if (status() === 'loading') {
+  <p class="empty">Cargando plantillas…</p>
+} @else if (status() === 'error') {
+  <div class="empty">
+    <p>{{ error() }}</p>
+    <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+  </div>
+} @else {
+  <ul class="list">
+    @for (template of templates(); track template.id) {
+      <li class="template">
+        <div class="info">
+          <span class="name">{{ template.name }}</span>
+          @if (template.address) {
+            <span class="address">{{ template.address }}</span>
+          }
+          <span class="duration">{{ template.durationMin }} min</span>
+        </div>
+        @if (canManage()) {
+          <div class="actions">
+            <a
+              class="button secondary-button"
+              [routerLink]="['/configuracion/plantillas', template.id]"
+            >
+              Editar
+            </a>
+            <button
+              class="remove-button"
+              type="button"
+              [attr.aria-label]="'Eliminar plantilla ' + template.name"
+              [disabled]="deletingId() !== null"
+              (click)="remove(template.id)"
+            >
+              Eliminar
+            </button>
+          </div>
+        }
+      </li>
+    } @empty {
+      <p class="empty">Todavía no hay plantillas de partido.</p>
+    }
+  </ul>
+}

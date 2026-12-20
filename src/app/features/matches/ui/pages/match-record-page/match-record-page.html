@@ -1,0 +1,265 @@
+<a class="back" routerLink="/partidos">← Volver a partidos</a>
+
+@if (storageError()) { <p role="alert">{{ storageError() }}</p> }
+@if (syncStatus() === 'pending' || syncStatus() === 'error') {
+  <p role="status">Eventos pendientes de sincronizar.</p>
+  <button class="button" type="button" (click)="sync()">Reintentar sincronización</button>
+}
+
+@if (matchStatus() === 'loading') {
+  <p role="status">Cargando partido...</p>
+} @else if (matchStatus() === 'error') {
+  <p role="alert">No se han podido cargar los partidos.</p>
+  <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+} @else if (match(); as match) {
+  <h1>Registro del partido</h1>
+  <p class="summary">
+    <time [attr.datetime]="match.date">{{ match.date | date: 'dd/MM/yyyy HH:mm' }}</time>
+    · {{ match.address }}
+  </p>
+  @if (startEvent()) {
+    <div class="scoreboard" role="group" aria-label="Marcador">
+      <span class="score-team">
+        <span class="score-label">Nosotros</span>
+        <span class="score-value" data-test="score-own">{{ score().own }}</span>
+      </span>
+      <span class="score-separator" aria-hidden="true">–</span>
+      <span class="score-team">
+        <span class="score-label">Rival</span>
+        <span class="score-value" data-test="score-opponent">{{ score().opponent }}</span>
+        @if (hasOpponentGoals()) {
+          <button
+            #voidOpponent
+            class="void-button"
+            type="button"
+            aria-label="Anular el último gol del rival"
+            (click)="askVoid('opponent', null, voidOpponent)"
+          >
+            Anular
+          </button>
+        }
+      </span>
+    </div>
+    <p class="match-clock" role="timer" aria-label="Tiempo de partido">{{ matchClock() }}</p>
+    <p class="phase" data-test="phase">{{ phase() }}</p>
+
+    <div class="actions">
+      @if (onHalfTime()) {
+        <button class="button action action-wide" type="button" (click)="resumeMatch()">
+          Empezar 2ª parte
+        </button>
+      } @else {
+        <button class="button action action-wide" type="button" (click)="pauseMatch()">
+          Fin 1ª parte
+        </button>
+      }
+      <button
+        #endButton
+        class="action action-wide action-end"
+        type="button"
+        (click)="askEnd(endButton)"
+      >
+        Finalizar partido
+      </button>
+      <button
+        #yellowButton
+        class="action action-card action-yellow"
+        type="button"
+        (click)="openPanel('yellow', yellowButton)"
+      >
+        <span class="action-icon" aria-hidden="true"></span>
+        <span>Amarilla</span>
+      </button>
+      <button
+        #redButton
+        class="action action-card action-red"
+        type="button"
+        (click)="openPanel('red', redButton)"
+      >
+        <span class="action-icon" aria-hidden="true"></span>
+        <span>Roja</span>
+      </button>
+      <button
+        #goalButton
+        class="action action-goal"
+        type="button"
+        [disabled]="onHalfTime()"
+        (click)="openPanel('goal', goalButton)"
+      >
+        <span class="action-icon" aria-hidden="true"></span>
+        <span>Gol</span>
+      </button>
+      <button
+        class="action action-opponent"
+        type="button"
+        [disabled]="onHalfTime()"
+        (click)="opponentGoal()"
+      >
+        <span class="action-icon" aria-hidden="true"></span>
+        <span>Gol rival</span>
+      </button>
+    </div>
+
+    @if (actionError()) {
+      <p class="action-error" role="alert">{{ actionError() }}</p>
+    }
+
+    @if (pendingEnd()) {
+      <section
+        id="player-panel"
+        class="panel"
+        tabindex="-1"
+        role="alertdialog"
+        aria-labelledby="end-title"
+        (keydown.escape)="closePanel()"
+      >
+        <h2 id="end-title" class="panel-title">¿Finalizar el partido?</h2>
+        <p class="void-note">Después no se podrá registrar ni corregir nada más.</p>
+        <button class="button panel-confirm" type="button" (click)="confirmEnd()">Finalizar</button>
+        <button class="button panel-cancel" type="button" (click)="closePanel()">Cancelar</button>
+      </section>
+    }
+
+    @if (pendingVoid(); as target) {
+      <section
+        id="player-panel"
+        class="panel"
+        tabindex="-1"
+        role="alertdialog"
+        aria-labelledby="void-title"
+        (keydown.escape)="closePanel()"
+      >
+        <h2 id="void-title" class="panel-title">¿Anular {{ target.description }}?</h2>
+        <p class="void-note">No se borra: queda registrado como anulado.</p>
+        <button class="button panel-confirm" type="button" (click)="confirmVoid()">Anular</button>
+        <button class="button panel-cancel" type="button" (click)="closePanel()">Cancelar</button>
+      </section>
+    }
+
+    @if (pendingAction()) {
+      <section
+        id="player-panel"
+        class="panel"
+        tabindex="-1"
+        role="dialog"
+        aria-labelledby="player-panel-title"
+        (keydown.escape)="closePanel()"
+      >
+        <h2 id="player-panel-title" class="panel-title">{{ panelTitle() }}</h2>
+        <ul class="panel-list">
+          @for (row of panelPlayers(); track row.player.id) {
+            <li>
+              <button class="panel-player" type="button" (click)="choosePlayer(row.player)">
+                <span class="dorsal">{{ row.player.dorsal ?? '–' }}</span>
+                <span>{{ row.player.name }} {{ row.player.surname }}</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="empty">No hay jugadores disponibles.</li>
+          }
+        </ul>
+        <button class="button panel-cancel" type="button" (click)="closePanel()">Cancelar</button>
+      </section>
+    }
+  } @else {
+    <p role="alert">Este partido figura en curso, pero no tiene registro de inicio.</p>
+  }
+
+  @for (group of groups(); track group.position.id) {
+    <section class="group">
+      <h2 class="group-title">{{ group.position.name }}</h2>
+      <ul class="list">
+        @for (row of group.players; track row.player.id) {
+          <li class="player">
+            <span class="dorsal">{{ row.player.dorsal ?? '–' }}</span>
+            <span class="name">{{ row.player.name }} {{ row.player.surname }}</span>
+            @if (startEvent()) {
+              @let playerStats = stats(row.player);
+              <span class="badges">
+                @if (playerStats.goals > 0) {
+                  <button
+                    #voidGoal
+                    class="badge badge-goal"
+                    type="button"
+                    [attr.aria-label]="
+                      pluralOf(playerStats.goals, 'gol', 'goles') + ': anular el último'
+                    "
+                    (click)="askVoid('goal', row.player, voidGoal)"
+                  >
+                    <span class="badge-icon" aria-hidden="true"></span>
+                    @if (playerStats.goals > 1) {
+                      <span aria-hidden="true">×{{ playerStats.goals }}</span>
+                    }
+                  </button>
+                }
+                @if (playerStats.yellowCards > 0) {
+                  <button
+                    #voidYellow
+                    class="badge badge-yellow"
+                    type="button"
+                    [attr.aria-label]="
+                      pluralOf(playerStats.yellowCards, 'tarjeta amarilla', 'tarjetas amarillas') +
+                      ': anular la última'
+                    "
+                    (click)="askVoid('yellow', row.player, voidYellow)"
+                  >
+                    <span class="badge-icon" aria-hidden="true"></span>
+                    @if (playerStats.yellowCards > 1) {
+                      <span aria-hidden="true">×{{ playerStats.yellowCards }}</span>
+                    }
+                  </button>
+                }
+                @if (playerStats.expelled) {
+                  <button
+                    #voidRed
+                    class="badge badge-red"
+                    type="button"
+                    aria-label="Expulsado: anular la tarjeta roja"
+                    (click)="askVoid('red', row.player, voidRed)"
+                  >
+                    <span class="badge-icon" aria-hidden="true"></span>
+                  </button>
+                }
+              </span>
+            }
+            @if (startEvent() && (canChangePosition(row) || isPlayerExpelled(row.player))) {
+              <span class="player-time" [attr.aria-label]="spoken(row.player)">{{
+                clock(row.player)
+              }}</span>
+            }
+            @if (startEvent() && lastChangeOf(row.player) !== null) {
+              <button
+                #undoChange
+                class="void-button"
+                type="button"
+                [attr.aria-label]="'Deshacer el último cambio de posición de ' + row.player.name"
+                (click)="askVoid('change', row.player, undoChange)"
+              >
+                Deshacer cambio
+              </button>
+            }
+            @if (startEvent() && canChangePosition(row)) {
+              <select
+                #positionSelect
+                class="position-select"
+                [id]="'position-' + row.player.id"
+                [attr.aria-label]="'Posición de ' + row.player.name"
+                (change)="changePosition(row.player, positionSelect)"
+              >
+                @for (option of changeablePositions; track option.id) {
+                  <option [value]="option.id" [selected]="option.id === row.position.id">
+                    {{ option.name }}
+                  </option>
+                }
+              </select>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p class="empty">Este equipo todavía no tiene jugadores.</p>
+  }
+} @else {
+  <p role="alert">No se ha encontrado un partido en curso con ese identificador.</p>
+}

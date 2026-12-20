@@ -1,0 +1,12 @@
+:host { display: block; }
+section { margin: 1.5rem 0; padding: 1rem; border-radius: 0.75rem; background: var(--surface, #fff); }
+h2 { font-size: 1.15rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+label { display: grid; gap: 0.35rem; }
+input, select { font: inherit; padding: 0.5rem; max-width: 100%; }
+.totals, .players { list-style: none; padding: 0; }
+.totals { display: flex; flex-wrap: wrap; gap: 1rem; }
+.totals li { display: grid; gap: 0.3rem; }
+.totals strong { font-size: 1.5rem; }
+.players li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; margin: 0.8rem 0; }
+progress { width: 100%; }

@@ -1,0 +1,158 @@
+:host {
+  display: block;
+}
+.selector {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 38px 20px 60px;
+  text-align: center;
+}
+.ball {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 26px;
+  animation: spin 4s linear infinite;
+}
+.ball svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 8px rgb(11 65 34 / 15%));
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.eyebrow {
+  margin: 0 0 8px;
+  color: #43835c;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+h1 {
+  margin: 0;
+  color: #18251d;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+.intro {
+  margin: 10px 0 28px;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+.teams {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-align: left;
+}
+.team {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 16px;
+  border: 1px solid #dce8df;
+  border-radius: 14px;
+  background: #fff;
+  color: #18251d;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.team:hover:not(:disabled) {
+  border-color: #69a87d;
+  background: #f9fcfa;
+}
+.team:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.crest {
+  display: grid;
+  flex: 0 0 48px;
+  height: 48px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e7f2e9;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+.crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.team-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.team-name small {
+  display: block;
+  margin-top: 3px;
+  color: #568064;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.arrow {
+  color: var(--color-primary);
+  font-size: 1.35rem;
+}
+.message {
+  color: var(--color-muted);
+}
+.notice {
+  padding: 20px;
+  border: 1px solid #dce8df;
+  border-radius: 14px;
+  background: #fff;
+  line-height: 1.5;
+}
+.notice p:first-child {
+  margin-top: 0;
+}
+.notice p:last-child {
+  margin-bottom: 0;
+}
+.primary,
+.retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.retry {
+  margin: 8px;
+  background: transparent;
+  color: var(--color-primary);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-warning);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ball {
+    animation: none;
+  }
+}

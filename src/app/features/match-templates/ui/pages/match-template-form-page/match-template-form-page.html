@@ -1,0 +1,50 @@
+<h1>{{ templateId() === null ? 'Nueva plantilla de partido' : 'Editar plantilla de partido' }}</h1>
+
+@if (!canManage()) {
+  <p role="alert">No tienes permiso para gestionar plantillas de partido.</p>
+  <a routerLink="/configuracion/plantillas">Volver a plantillas</a>
+} @else if (loadState() === 'loading') {
+  <p>Cargando plantilla…</p>
+} @else if (loadState() === 'error') {
+  <p role="alert">{{ loadError() }}</p>
+  @if (templateId() !== null) {
+    <button class="button" type="button" (click)="retryLoad()">Reintentar</button>
+  }
+  <a routerLink="/configuracion/plantillas">Volver a plantillas</a>
+} @else {
+  <form class="template-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label class="form-field">
+      <span>Nombre</span>
+      <input type="text" formControlName="name" maxlength="100" required />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <span class="field-error" role="alert">Escribe el nombre de la plantilla.</span>
+      }
+    </label>
+
+    <label class="form-field">
+      <span>Dirección <span class="optional">(opcional)</span></span>
+      <input type="text" formControlName="address" maxlength="200" />
+    </label>
+
+    <label class="form-field">
+      <span>Duración (minutos)</span>
+      <input type="number" formControlName="durationMin" min="1" max="240" step="1" required />
+      @if (form.controls.durationMin.touched && form.controls.durationMin.invalid) {
+        <span class="field-error" role="alert">
+          La duración debe ser un número entero entre 1 y 240.
+        </span>
+      }
+    </label>
+
+    @if (saveError()) {
+      <p class="field-error" role="alert">{{ saveError() }}</p>
+    }
+
+    <div class="form-actions">
+      <a class="button secondary-button" routerLink="/configuracion/plantillas">Cancelar</a>
+      <button class="button" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Guardando…' : 'Guardar plantilla' }}
+      </button>
+    </div>
+  </form>
+}
